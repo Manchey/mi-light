@@ -1,0 +1,24 @@
+.build/
+build/
+DerivedData/
+*.xcuserstate
+xcuserdata/
+.DS_Store
+*.token
+*session.json
+*mi-tokens.json
+snapshot.json
+
+# Local account credentials, signing material and diagnostics
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.p12
+*.mobileprovision
+*.provisionprofile
+*.log
+*credentials.json
+*accounts.json
+*.xcconfig.local

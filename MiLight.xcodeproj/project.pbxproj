@@ -1,0 +1,784 @@
+// !$*UTF8*$!
+{
+	archiveVersion = 1;
+	classes = {
+	};
+	objectVersion = 77;
+	objects = {
+
+/* Begin PBXBuildFile section */
+		088786064AB45AE64F9B3196 /* ControlIconTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5933E77FB095CD91E134D80F /* ControlIconTests.swift */; };
+		10844D80C7847C8FB7E3D5D4 /* ControlIconStyle.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8F70023D67F78016CAFA2924 /* ControlIconStyle.swift */; };
+		1A3B6785833D8F5977A435E1 /* DeviceIntent.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1E29B4D52966AFFAC774F54A /* DeviceIntent.swift */; };
+		1CB9A0570DC9584D9DB9086E /* DeviceIntent.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1E29B4D52966AFFAC774F54A /* DeviceIntent.swift */; };
+		216F5BAE5B456DB0B71F916D /* PowerBridge.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7DC7C380D1740CF62BA31676 /* PowerBridge.swift */; };
+		21D39354DD958DA4ABFA14DD /* MijiaCore in Frameworks */ = {isa = PBXBuildFile; productRef = 2EAF96DA7922B5E4E1206883 /* MijiaCore */; };
+		252DB9A9C9ECB2DBF2C628D5 /* Device.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0D5890C3E97F9CE2665F9F8A /* Device.swift */; };
+		288EAE60015217BAA74E6133 /* DocumentationPreview.swift in Sources */ = {isa = PBXBuildFile; fileRef = 86AFA8E65C4274775DCFC575 /* DocumentationPreview.swift */; };
+		427628EA439808DE6CAEE80C /* Device.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0D5890C3E97F9CE2665F9F8A /* Device.swift */; };
+		42E9EA9A5865641D28635809 /* WidgetContent.swift in Sources */ = {isa = PBXBuildFile; fileRef = F620521E94C6036F5AE6578F /* WidgetContent.swift */; };
+		4EDAE1CFA2859C1A32F39BDF /* ControlIconStyle.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8F70023D67F78016CAFA2924 /* ControlIconStyle.swift */; };
+		4F0A0A4F40514927401F670A /* DeviceIntent.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1E29B4D52966AFFAC774F54A /* DeviceIntent.swift */; };
+		5AE6D090CED8946535079B11 /* PresentationSettings.swift in Sources */ = {isa = PBXBuildFile; fileRef = EA2C00BD8B354F943E4E3173 /* PresentationSettings.swift */; };
+		5C73E96A7F48EBAA6C989866 /* PresentationSettingsTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2E8E060DC3B100502CA76065 /* PresentationSettingsTests.swift */; };
+		72ABF4D8BB21B2AFB2BA0264 /* MijiaCore in Frameworks */ = {isa = PBXBuildFile; productRef = 9E5E492F8B45C46A6F021569 /* MijiaCore */; };
+		79070AA6CD8E868FD36EF3F2 /* PowerBridge.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7DC7C380D1740CF62BA31676 /* PowerBridge.swift */; };
+		7ABC046CA1CA2027904B69EE /* MiLight.swift in Sources */ = {isa = PBXBuildFile; fileRef = A1B0B8BC02E3A5A193CE3F70 /* MiLight.swift */; };
+		84E86FE7382477786EE803A4 /* DeviceIntent.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1E29B4D52966AFFAC774F54A /* DeviceIntent.swift */; };
+		8A7708DEC96D90AB5F8F9E6F /* ModelTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 412DFC7C191D9732F90A65A5 /* ModelTests.swift */; };
+		8CE0C42AD8DA9F1C86F5EE49 /* ControlIconStyle.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8F70023D67F78016CAFA2924 /* ControlIconStyle.swift */; };
+		9840D6A588FEA568F735DEDC /* PowerBridge.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7DC7C380D1740CF62BA31676 /* PowerBridge.swift */; };
+		985E2E3518CE5F40ADD34D2C /* MiLightWidget.swift in Sources */ = {isa = PBXBuildFile; fileRef = E99288B427A56DF30EAE63E5 /* MiLightWidget.swift */; };
+		98CF918E19CD93FF16ABAF96 /* PresentationSettings.swift in Sources */ = {isa = PBXBuildFile; fileRef = EA2C00BD8B354F943E4E3173 /* PresentationSettings.swift */; };
+		9CAD6D5A89BEA0E5FF79EC22 /* PowerBridgeTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3E4BECCACE334E59F6117157 /* PowerBridgeTests.swift */; };
+		9E58C8A891037F77B25B0228 /* IntentTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = D618165DBEAFBB0B3CF531C4 /* IntentTests.swift */; };
+		9F6EC8E9F00DB3320B857788 /* WidgetContent.swift in Sources */ = {isa = PBXBuildFile; fileRef = F620521E94C6036F5AE6578F /* WidgetContent.swift */; };
+		A9BECC511E0C503F4537C75F /* StatusItemController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 876C6B584906291F02C172CD /* StatusItemController.swift */; };
+		B5E5E4039FDE23094613EFCA /* Cloud.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4658C937D3AA83FC38509EF0 /* Cloud.swift */; };
+		BD23CA3174AA2AD76300C2D8 /* Device.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0D5890C3E97F9CE2665F9F8A /* Device.swift */; };
+		BFC6CF373D61481ECD1C090B /* Device.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0D5890C3E97F9CE2665F9F8A /* Device.swift */; };
+		CBEE84EDA74AAF742E66409D /* DeviceIconPicker.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5F24BCEEBA9684B6D0F8644E /* DeviceIconPicker.swift */; };
+		CF32A524EAC3DCE3E8873551 /* MiLightWidget.appex in Embed Foundation Extensions */ = {isa = PBXBuildFile; fileRef = 51F71C69C242CA95B74FB48D /* MiLightWidget.appex */; settings = {ATTRIBUTES = (RemoveHeadersOnCopy, ); }; };
+		CF939284CE4D42CC1C8D87A8 /* Model.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9946124F2509F23671130102 /* Model.swift */; };
+		CFC9A82A46B70728EFE5D3FB /* QRLoginTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = C8DB203A3BC4F657BECB9107 /* QRLoginTests.swift */; };
+		D42AD5AA848E3CF0CB2D08EE /* PowerCommandServer.swift in Sources */ = {isa = PBXBuildFile; fileRef = FA2ED964BA7B51C4AEA3E5AB /* PowerCommandServer.swift */; };
+		DBE6655D47299BB8C99AB55F /* MiLightControls.appex in Embed Foundation Extensions */ = {isa = PBXBuildFile; fileRef = 25AA4F6D1F4032EE81E240AB /* MiLightControls.appex */; settings = {ATTRIBUTES = (RemoveHeadersOnCopy, ); }; };
+		DC2C4FB2FEBAE48A2E542671 /* Panel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0BB11784000FB29E6C597633 /* Panel.swift */; };
+		DED0F6474A0E5DF56B48D3DC /* PowerBridge.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7DC7C380D1740CF62BA31676 /* PowerBridge.swift */; };
+		E0620A52D8FCB7EC7A4E978A /* DeviceCard.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7964047471A0B4627D185D5C /* DeviceCard.swift */; };
+		F3535B3CB268429DD3662E61 /* ControlIconStyle.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8F70023D67F78016CAFA2924 /* ControlIconStyle.swift */; };
+		F62C77F7F9F04C9FFDBFC125 /* DevicePowerControl.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1D2ABDD12DBB973C4A0E50E7 /* DevicePowerControl.swift */; };
+/* End PBXBuildFile section */
+
+/* Begin PBXContainerItemProxy section */
+		3A9559AB1B8FA6CFF1B13728 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = 0324F3E39FB66EC9F94DAC6D /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = 785898CDB7A0B5BBFF464C69;
+			remoteInfo = MiLightControls;
+		};
+		789D95DE992B0A26CD3E9CD0 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = 0324F3E39FB66EC9F94DAC6D /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = 1874EF756EB08F140849A7C2;
+			remoteInfo = MiLightWidget;
+		};
+/* End PBXContainerItemProxy section */
+
+/* Begin PBXCopyFilesBuildPhase section */
+		F1473EA1D3E4780E1FEB604F /* Embed Foundation Extensions */ = {
+			isa = PBXCopyFilesBuildPhase;
+			buildActionMask = 2147483647;
+			dstPath = "";
+			dstSubfolderSpec = 13;
+			files = (
+				CF32A524EAC3DCE3E8873551 /* MiLightWidget.appex in Embed Foundation Extensions */,
+				DBE6655D47299BB8C99AB55F /* MiLightControls.appex in Embed Foundation Extensions */,
+			);
+			name = "Embed Foundation Extensions";
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXCopyFilesBuildPhase section */
+
+/* Begin PBXFileReference section */
+		022F8F712E45F036DD6260BB /* MiLightModelTests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = MiLightModelTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
+		0A4915E86714A2A9543D8094 /* MiLightWidget.entitlements */ = {isa = PBXFileReference; lastKnownFileType = text.plist.entitlements; path = MiLightWidget.entitlements; sourceTree = "<group>"; };
+		0BB11784000FB29E6C597633 /* Panel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Panel.swift; sourceTree = "<group>"; };
+		0D5890C3E97F9CE2665F9F8A /* Device.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Device.swift; sourceTree = "<group>"; };
+		1D2ABDD12DBB973C4A0E50E7 /* DevicePowerControl.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DevicePowerControl.swift; sourceTree = "<group>"; };
+		1E29B4D52966AFFAC774F54A /* DeviceIntent.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DeviceIntent.swift; sourceTree = "<group>"; };
+		25AA4F6D1F4032EE81E240AB /* MiLightControls.appex */ = {isa = PBXFileReference; explicitFileType = "wrapper.app-extension"; includeInIndex = 0; path = MiLightControls.appex; sourceTree = BUILT_PRODUCTS_DIR; };
+		2E8E060DC3B100502CA76065 /* PresentationSettingsTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PresentationSettingsTests.swift; sourceTree = "<group>"; };
+		3E4BECCACE334E59F6117157 /* PowerBridgeTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PowerBridgeTests.swift; sourceTree = "<group>"; };
+		412DFC7C191D9732F90A65A5 /* ModelTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ModelTests.swift; sourceTree = "<group>"; };
+		4658C937D3AA83FC38509EF0 /* Cloud.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Cloud.swift; sourceTree = "<group>"; };
+		51F71C69C242CA95B74FB48D /* MiLightWidget.appex */ = {isa = PBXFileReference; explicitFileType = "wrapper.app-extension"; includeInIndex = 0; path = MiLightWidget.appex; sourceTree = BUILT_PRODUCTS_DIR; };
+		5933E77FB095CD91E134D80F /* ControlIconTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ControlIconTests.swift; sourceTree = "<group>"; };
+		5AA70912A48BD552EE831C04 /* MiLight.entitlements */ = {isa = PBXFileReference; lastKnownFileType = text.plist.entitlements; path = MiLight.entitlements; sourceTree = "<group>"; };
+		5F24BCEEBA9684B6D0F8644E /* DeviceIconPicker.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DeviceIconPicker.swift; sourceTree = "<group>"; };
+		6321B2896F594B40C84619C4 /* MiLight.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = MiLight.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		7964047471A0B4627D185D5C /* DeviceCard.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DeviceCard.swift; sourceTree = "<group>"; };
+		7DC7C380D1740CF62BA31676 /* PowerBridge.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PowerBridge.swift; sourceTree = "<group>"; };
+		7F2CA2DE09019A177713F4CB /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist; path = Info.plist; sourceTree = "<group>"; };
+		86AFA8E65C4274775DCFC575 /* DocumentationPreview.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DocumentationPreview.swift; sourceTree = "<group>"; };
+		876C6B584906291F02C172CD /* StatusItemController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = StatusItemController.swift; sourceTree = "<group>"; };
+		8F70023D67F78016CAFA2924 /* ControlIconStyle.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ControlIconStyle.swift; sourceTree = "<group>"; };
+		92FAC923676DCC9E16C6D3A4 /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist; path = Info.plist; sourceTree = "<group>"; };
+		9946124F2509F23671130102 /* Model.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Model.swift; sourceTree = "<group>"; };
+		A1B0B8BC02E3A5A193CE3F70 /* MiLight.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MiLight.swift; sourceTree = "<group>"; };
+		A50B04EAF5C9EF7A3A5FD264 /* MijiaCore */ = {isa = PBXFileReference; lastKnownFileType = folder; name = MijiaCore; path = Vendor/MijiaCore; sourceTree = SOURCE_ROOT; };
+		C8DB203A3BC4F657BECB9107 /* QRLoginTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = QRLoginTests.swift; sourceTree = "<group>"; };
+		D154EF41077433566C374494 /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist; path = Info.plist; sourceTree = "<group>"; };
+		D618165DBEAFBB0B3CF531C4 /* IntentTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = IntentTests.swift; sourceTree = "<group>"; };
+		E99288B427A56DF30EAE63E5 /* MiLightWidget.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MiLightWidget.swift; sourceTree = "<group>"; };
+		EA2C00BD8B354F943E4E3173 /* PresentationSettings.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PresentationSettings.swift; sourceTree = "<group>"; };
+		F620521E94C6036F5AE6578F /* WidgetContent.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WidgetContent.swift; sourceTree = "<group>"; };
+		FA2ED964BA7B51C4AEA3E5AB /* PowerCommandServer.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PowerCommandServer.swift; sourceTree = "<group>"; };
+/* End PBXFileReference section */
+
+/* Begin PBXFrameworksBuildPhase section */
+		60B1035F919758DC8CF645D8 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				72ABF4D8BB21B2AFB2BA0264 /* MijiaCore in Frameworks */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		C942A535D1839982FAA13FFE /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				21D39354DD958DA4ABFA14DD /* MijiaCore in Frameworks */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXFrameworksBuildPhase section */
+
+/* Begin PBXGroup section */
+		08C94BA62AB7982BEFE90DD1 /* Controls */ = {
+			isa = PBXGroup;
+			children = (
+				1D2ABDD12DBB973C4A0E50E7 /* DevicePowerControl.swift */,
+				92FAC923676DCC9E16C6D3A4 /* Info.plist */,
+			);
+			path = Controls;
+			sourceTree = "<group>";
+		};
+		1B9131DA126F66CB8CB50A96 /* Tests */ = {
+			isa = PBXGroup;
+			children = (
+				5933E77FB095CD91E134D80F /* ControlIconTests.swift */,
+				D618165DBEAFBB0B3CF531C4 /* IntentTests.swift */,
+				412DFC7C191D9732F90A65A5 /* ModelTests.swift */,
+				3E4BECCACE334E59F6117157 /* PowerBridgeTests.swift */,
+				2E8E060DC3B100502CA76065 /* PresentationSettingsTests.swift */,
+				C8DB203A3BC4F657BECB9107 /* QRLoginTests.swift */,
+			);
+			path = Tests;
+			sourceTree = "<group>";
+		};
+		3D5CE61BF097829AA2B8AEF2 /* Products */ = {
+			isa = PBXGroup;
+			children = (
+				6321B2896F594B40C84619C4 /* MiLight.app */,
+				25AA4F6D1F4032EE81E240AB /* MiLightControls.appex */,
+				022F8F712E45F036DD6260BB /* MiLightModelTests.xctest */,
+				51F71C69C242CA95B74FB48D /* MiLightWidget.appex */,
+			);
+			name = Products;
+			sourceTree = "<group>";
+		};
+		76F7F05BBD08997B2E697EA4 = {
+			isa = PBXGroup;
+			children = (
+				EF677F52229835281FD444CD /* App */,
+				08C94BA62AB7982BEFE90DD1 /* Controls */,
+				A341B4E89597C94355101430 /* Packages */,
+				B6156E277F460E2B877F8E1F /* Shared */,
+				1B9131DA126F66CB8CB50A96 /* Tests */,
+				8BDA8D25675B5954D05C1B24 /* Widget */,
+				3D5CE61BF097829AA2B8AEF2 /* Products */,
+			);
+			sourceTree = "<group>";
+		};
+		8BDA8D25675B5954D05C1B24 /* Widget */ = {
+			isa = PBXGroup;
+			children = (
+				7F2CA2DE09019A177713F4CB /* Info.plist */,
+				0A4915E86714A2A9543D8094 /* MiLightWidget.entitlements */,
+				E99288B427A56DF30EAE63E5 /* MiLightWidget.swift */,
+			);
+			path = Widget;
+			sourceTree = "<group>";
+		};
+		A341B4E89597C94355101430 /* Packages */ = {
+			isa = PBXGroup;
+			children = (
+				A50B04EAF5C9EF7A3A5FD264 /* MijiaCore */,
+			);
+			name = Packages;
+			sourceTree = "<group>";
+		};
+		B6156E277F460E2B877F8E1F /* Shared */ = {
+			isa = PBXGroup;
+			children = (
+				8F70023D67F78016CAFA2924 /* ControlIconStyle.swift */,
+				0D5890C3E97F9CE2665F9F8A /* Device.swift */,
+				1E29B4D52966AFFAC774F54A /* DeviceIntent.swift */,
+				7DC7C380D1740CF62BA31676 /* PowerBridge.swift */,
+				F620521E94C6036F5AE6578F /* WidgetContent.swift */,
+			);
+			path = Shared;
+			sourceTree = "<group>";
+		};
+		EF677F52229835281FD444CD /* App */ = {
+			isa = PBXGroup;
+			children = (
+				4658C937D3AA83FC38509EF0 /* Cloud.swift */,
+				7964047471A0B4627D185D5C /* DeviceCard.swift */,
+				5F24BCEEBA9684B6D0F8644E /* DeviceIconPicker.swift */,
+				86AFA8E65C4274775DCFC575 /* DocumentationPreview.swift */,
+				D154EF41077433566C374494 /* Info.plist */,
+				5AA70912A48BD552EE831C04 /* MiLight.entitlements */,
+				A1B0B8BC02E3A5A193CE3F70 /* MiLight.swift */,
+				9946124F2509F23671130102 /* Model.swift */,
+				0BB11784000FB29E6C597633 /* Panel.swift */,
+				FA2ED964BA7B51C4AEA3E5AB /* PowerCommandServer.swift */,
+				EA2C00BD8B354F943E4E3173 /* PresentationSettings.swift */,
+				876C6B584906291F02C172CD /* StatusItemController.swift */,
+			);
+			path = App;
+			sourceTree = "<group>";
+		};
+/* End PBXGroup section */
+
+/* Begin PBXNativeTarget section */
+		1874EF756EB08F140849A7C2 /* MiLightWidget */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 554588E5C23C318075D0E29B /* Build configuration list for PBXNativeTarget "MiLightWidget" */;
+			buildPhases = (
+				E1A178D71423888BA6D58839 /* Sources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = MiLightWidget;
+			packageProductDependencies = (
+			);
+			productName = MiLightWidget;
+			productReference = 51F71C69C242CA95B74FB48D /* MiLightWidget.appex */;
+			productType = "com.apple.product-type.app-extension";
+		};
+		6A894460D8D2E438FA730990 /* MiLightModelTests */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = BADE64930507F7DD6CB8896B /* Build configuration list for PBXNativeTarget "MiLightModelTests" */;
+			buildPhases = (
+				7E746CE1C4397B20AA95AB89 /* Sources */,
+				C942A535D1839982FAA13FFE /* Frameworks */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = MiLightModelTests;
+			packageProductDependencies = (
+				2EAF96DA7922B5E4E1206883 /* MijiaCore */,
+			);
+			productName = MiLightModelTests;
+			productReference = 022F8F712E45F036DD6260BB /* MiLightModelTests.xctest */;
+			productType = "com.apple.product-type.bundle.unit-test";
+		};
+		785898CDB7A0B5BBFF464C69 /* MiLightControls */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = EC3E0AAF16A8750B20808026 /* Build configuration list for PBXNativeTarget "MiLightControls" */;
+			buildPhases = (
+				89DB398C7B5BB6E301E1B881 /* Sources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = MiLightControls;
+			packageProductDependencies = (
+			);
+			productName = MiLightControls;
+			productReference = 25AA4F6D1F4032EE81E240AB /* MiLightControls.appex */;
+			productType = "com.apple.product-type.app-extension";
+		};
+		B13D22515520AC454A18B01F /* MiLight */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = CB2448738DC4E5262876D6FE /* Build configuration list for PBXNativeTarget "MiLight" */;
+			buildPhases = (
+				7CA52A1B17EAA22D2550ED86 /* Sources */,
+				60B1035F919758DC8CF645D8 /* Frameworks */,
+				F1473EA1D3E4780E1FEB604F /* Embed Foundation Extensions */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				7ACDCBEDA78D8AE10F60474A /* PBXTargetDependency */,
+				D011AB4AF417554403952125 /* PBXTargetDependency */,
+			);
+			name = MiLight;
+			packageProductDependencies = (
+				9E5E492F8B45C46A6F021569 /* MijiaCore */,
+			);
+			productName = MiLight;
+			productReference = 6321B2896F594B40C84619C4 /* MiLight.app */;
+			productType = "com.apple.product-type.application";
+		};
+/* End PBXNativeTarget section */
+
+/* Begin PBXProject section */
+		0324F3E39FB66EC9F94DAC6D /* Project object */ = {
+			isa = PBXProject;
+			attributes = {
+				BuildIndependentTargetsInParallel = YES;
+				LastUpgradeCheck = 1600;
+				TargetAttributes = {
+					1874EF756EB08F140849A7C2 = {
+						DevelopmentTeam = "";
+						ProvisioningStyle = Manual;
+					};
+					6A894460D8D2E438FA730990 = {
+						DevelopmentTeam = "";
+						ProvisioningStyle = Manual;
+					};
+					785898CDB7A0B5BBFF464C69 = {
+						DevelopmentTeam = "";
+						ProvisioningStyle = Manual;
+					};
+					B13D22515520AC454A18B01F = {
+						DevelopmentTeam = "";
+						ProvisioningStyle = Manual;
+					};
+				};
+			};
+			buildConfigurationList = 4E2A2F279ADC0358ACB3D90D /* Build configuration list for PBXProject "MiLight" */;
+			developmentRegion = en;
+			hasScannedForEncodings = 0;
+			knownRegions = (
+				Base,
+				en,
+			);
+			mainGroup = 76F7F05BBD08997B2E697EA4;
+			minimizedProjectReferenceProxies = 1;
+			packageReferences = (
+				323ACB3344B62E8FEE3783EB /* XCLocalSwiftPackageReference "Vendor/MijiaCore" */,
+			);
+			preferredProjectObjectVersion = 77;
+			productRefGroup = 3D5CE61BF097829AA2B8AEF2 /* Products */;
+			projectDirPath = "";
+			projectRoot = "";
+			targets = (
+				B13D22515520AC454A18B01F /* MiLight */,
+				1874EF756EB08F140849A7C2 /* MiLightWidget */,
+				785898CDB7A0B5BBFF464C69 /* MiLightControls */,
+				6A894460D8D2E438FA730990 /* MiLightModelTests */,
+			);
+		};
+/* End PBXProject section */
+
+/* Begin PBXSourcesBuildPhase section */
+		7CA52A1B17EAA22D2550ED86 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				B5E5E4039FDE23094613EFCA /* Cloud.swift in Sources */,
+				4EDAE1CFA2859C1A32F39BDF /* ControlIconStyle.swift in Sources */,
+				BD23CA3174AA2AD76300C2D8 /* Device.swift in Sources */,
+				E0620A52D8FCB7EC7A4E978A /* DeviceCard.swift in Sources */,
+				CBEE84EDA74AAF742E66409D /* DeviceIconPicker.swift in Sources */,
+				1CB9A0570DC9584D9DB9086E /* DeviceIntent.swift in Sources */,
+				288EAE60015217BAA74E6133 /* DocumentationPreview.swift in Sources */,
+				7ABC046CA1CA2027904B69EE /* MiLight.swift in Sources */,
+				CF939284CE4D42CC1C8D87A8 /* Model.swift in Sources */,
+				DC2C4FB2FEBAE48A2E542671 /* Panel.swift in Sources */,
+				DED0F6474A0E5DF56B48D3DC /* PowerBridge.swift in Sources */,
+				D42AD5AA848E3CF0CB2D08EE /* PowerCommandServer.swift in Sources */,
+				98CF918E19CD93FF16ABAF96 /* PresentationSettings.swift in Sources */,
+				A9BECC511E0C503F4537C75F /* StatusItemController.swift in Sources */,
+				9F6EC8E9F00DB3320B857788 /* WidgetContent.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		7E746CE1C4397B20AA95AB89 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				10844D80C7847C8FB7E3D5D4 /* ControlIconStyle.swift in Sources */,
+				088786064AB45AE64F9B3196 /* ControlIconTests.swift in Sources */,
+				427628EA439808DE6CAEE80C /* Device.swift in Sources */,
+				4F0A0A4F40514927401F670A /* DeviceIntent.swift in Sources */,
+				9E58C8A891037F77B25B0228 /* IntentTests.swift in Sources */,
+				8A7708DEC96D90AB5F8F9E6F /* ModelTests.swift in Sources */,
+				79070AA6CD8E868FD36EF3F2 /* PowerBridge.swift in Sources */,
+				9CAD6D5A89BEA0E5FF79EC22 /* PowerBridgeTests.swift in Sources */,
+				5AE6D090CED8946535079B11 /* PresentationSettings.swift in Sources */,
+				5C73E96A7F48EBAA6C989866 /* PresentationSettingsTests.swift in Sources */,
+				CFC9A82A46B70728EFE5D3FB /* QRLoginTests.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		89DB398C7B5BB6E301E1B881 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				8CE0C42AD8DA9F1C86F5EE49 /* ControlIconStyle.swift in Sources */,
+				BFC6CF373D61481ECD1C090B /* Device.swift in Sources */,
+				1A3B6785833D8F5977A435E1 /* DeviceIntent.swift in Sources */,
+				F62C77F7F9F04C9FFDBFC125 /* DevicePowerControl.swift in Sources */,
+				216F5BAE5B456DB0B71F916D /* PowerBridge.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		E1A178D71423888BA6D58839 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				F3535B3CB268429DD3662E61 /* ControlIconStyle.swift in Sources */,
+				252DB9A9C9ECB2DBF2C628D5 /* Device.swift in Sources */,
+				84E86FE7382477786EE803A4 /* DeviceIntent.swift in Sources */,
+				985E2E3518CE5F40ADD34D2C /* MiLightWidget.swift in Sources */,
+				9840D6A588FEA568F735DEDC /* PowerBridge.swift in Sources */,
+				42E9EA9A5865641D28635809 /* WidgetContent.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXSourcesBuildPhase section */
+
+/* Begin PBXTargetDependency section */
+		7ACDCBEDA78D8AE10F60474A /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = 1874EF756EB08F140849A7C2 /* MiLightWidget */;
+			targetProxy = 789D95DE992B0A26CD3E9CD0 /* PBXContainerItemProxy */;
+		};
+		D011AB4AF417554403952125 /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = 785898CDB7A0B5BBFF464C69 /* MiLightControls */;
+			targetProxy = 3A9559AB1B8FA6CFF1B13728 /* PBXContainerItemProxy */;
+		};
+/* End PBXTargetDependency section */
+
+/* Begin XCBuildConfiguration section */
+		3507027C56BBE9B2B1EE7D59 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CODE_SIGN_ENTITLEMENTS = Widget/MiLightWidget.entitlements;
+				COMBINE_HIDPI_IMAGES = YES;
+				INFOPLIST_FILE = Controls/Info.plist;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/../Frameworks",
+					"@executable_path/../../../../Frameworks",
+				);
+				MACOSX_DEPLOYMENT_TARGET = 26.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.milight.app.controls;
+				SDKROOT = macosx;
+				SKIP_INSTALL = YES;
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = WIDGET;
+			};
+			name = Release;
+		};
+		3BEA0A99A32A1FC0325EE8BC /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CODE_SIGN_ENTITLEMENTS = Widget/MiLightWidget.entitlements;
+				COMBINE_HIDPI_IMAGES = YES;
+				INFOPLIST_FILE = Widget/Info.plist;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/../Frameworks",
+					"@executable_path/../../../../Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = com.milight.app.widget;
+				SDKROOT = macosx;
+				SKIP_INSTALL = YES;
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = WIDGET;
+			};
+			name = Debug;
+		};
+		7FA404E97AC56B72D05EAAEC /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				COMBINE_HIDPI_IMAGES = YES;
+				GENERATE_INFOPLIST_FILE = YES;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/../Frameworks",
+					"@loader_path/../Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = com.milight.app.modeltests;
+				SDKROOT = macosx;
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = WIDGET;
+			};
+			name = Release;
+		};
+		8438A173515249D05B32AC81 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++14";
+				CLANG_CXX_LIBRARY = "libc++";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				CODE_SIGN_IDENTITY = "-";
+				CODE_SIGN_STYLE = Manual;
+				COPY_PHASE_STRIP = NO;
+				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
+				DEVELOPMENT_TEAM = "";
+				ENABLE_HARDENED_RUNTIME = YES;
+				ENABLE_NS_ASSERTIONS = NO;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu11;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				MACOSX_DEPLOYMENT_TARGET = 14.0;
+				MTL_ENABLE_DEBUG_INFO = NO;
+				MTL_FAST_MATH = YES;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = macosx;
+				SWIFT_COMPILATION_MODE = wholemodule;
+				SWIFT_OPTIMIZATION_LEVEL = "-O";
+				SWIFT_VERSION = 6.0;
+			};
+			name = Release;
+		};
+		869E10BC94D2B2EB33ABCD0B /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CODE_SIGN_ENTITLEMENTS = Widget/MiLightWidget.entitlements;
+				COMBINE_HIDPI_IMAGES = YES;
+				INFOPLIST_FILE = Widget/Info.plist;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/../Frameworks",
+					"@executable_path/../../../../Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = com.milight.app.widget;
+				SDKROOT = macosx;
+				SKIP_INSTALL = YES;
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = WIDGET;
+			};
+			name = Release;
+		};
+		CA1E8D3F8C2DBD1DCFC5655E /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++14";
+				CLANG_CXX_LIBRARY = "libc++";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				CODE_SIGN_IDENTITY = "-";
+				CODE_SIGN_STYLE = Manual;
+				COPY_PHASE_STRIP = NO;
+				DEBUG_INFORMATION_FORMAT = dwarf;
+				DEVELOPMENT_TEAM = "";
+				ENABLE_HARDENED_RUNTIME = YES;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				ENABLE_TESTABILITY = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu11;
+				GCC_DYNAMIC_NO_PIC = NO;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_OPTIMIZATION_LEVEL = 0;
+				GCC_PREPROCESSOR_DEFINITIONS = (
+					"$(inherited)",
+					"DEBUG=1",
+				);
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				MACOSX_DEPLOYMENT_TARGET = 14.0;
+				MTL_ENABLE_DEBUG_INFO = INCLUDE_SOURCE;
+				MTL_FAST_MATH = YES;
+				ONLY_ACTIVE_ARCH = YES;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = macosx;
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = DEBUG;
+				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
+				SWIFT_VERSION = 6.0;
+			};
+			name = Debug;
+		};
+		CFE422B7AB6A38799F8B4A8C /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				CODE_SIGN_ENTITLEMENTS = App/MiLight.entitlements;
+				COMBINE_HIDPI_IMAGES = YES;
+				INFOPLIST_FILE = App/Info.plist;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/../Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = com.milight.app;
+				SDKROOT = macosx;
+			};
+			name = Debug;
+		};
+		DA145A92D45CA5CD11F79C53 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CODE_SIGN_ENTITLEMENTS = Widget/MiLightWidget.entitlements;
+				COMBINE_HIDPI_IMAGES = YES;
+				INFOPLIST_FILE = Controls/Info.plist;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/../Frameworks",
+					"@executable_path/../../../../Frameworks",
+				);
+				MACOSX_DEPLOYMENT_TARGET = 26.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.milight.app.controls;
+				SDKROOT = macosx;
+				SKIP_INSTALL = YES;
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = WIDGET;
+			};
+			name = Debug;
+		};
+		DF62A12E3C04F52289AF90FE /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				CODE_SIGN_ENTITLEMENTS = App/MiLight.entitlements;
+				COMBINE_HIDPI_IMAGES = YES;
+				INFOPLIST_FILE = App/Info.plist;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/../Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = com.milight.app;
+				SDKROOT = macosx;
+			};
+			name = Release;
+		};
+		EFB42E67612CA1F850B7E4BD /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				COMBINE_HIDPI_IMAGES = YES;
+				GENERATE_INFOPLIST_FILE = YES;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/../Frameworks",
+					"@loader_path/../Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = com.milight.app.modeltests;
+				SDKROOT = macosx;
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = WIDGET;
+			};
+			name = Debug;
+		};
+/* End XCBuildConfiguration section */
+
+/* Begin XCConfigurationList section */
+		4E2A2F279ADC0358ACB3D90D /* Build configuration list for PBXProject "MiLight" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				CA1E8D3F8C2DBD1DCFC5655E /* Debug */,
+				8438A173515249D05B32AC81 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+		554588E5C23C318075D0E29B /* Build configuration list for PBXNativeTarget "MiLightWidget" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				3BEA0A99A32A1FC0325EE8BC /* Debug */,
+				869E10BC94D2B2EB33ABCD0B /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+		BADE64930507F7DD6CB8896B /* Build configuration list for PBXNativeTarget "MiLightModelTests" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				EFB42E67612CA1F850B7E4BD /* Debug */,
+				7FA404E97AC56B72D05EAAEC /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+		CB2448738DC4E5262876D6FE /* Build configuration list for PBXNativeTarget "MiLight" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				CFE422B7AB6A38799F8B4A8C /* Debug */,
+				DF62A12E3C04F52289AF90FE /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+		EC3E0AAF16A8750B20808026 /* Build configuration list for PBXNativeTarget "MiLightControls" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				DA145A92D45CA5CD11F79C53 /* Debug */,
+				3507027C56BBE9B2B1EE7D59 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+/* End XCConfigurationList section */
+
+/* Begin XCLocalSwiftPackageReference section */
+		323ACB3344B62E8FEE3783EB /* XCLocalSwiftPackageReference "Vendor/MijiaCore" */ = {
+			isa = XCLocalSwiftPackageReference;
+			relativePath = Vendor/MijiaCore;
+		};
+/* End XCLocalSwiftPackageReference section */
+
+/* Begin XCSwiftPackageProductDependency section */
+		2EAF96DA7922B5E4E1206883 /* MijiaCore */ = {
+			isa = XCSwiftPackageProductDependency;
+			productName = MijiaCore;
+		};
+		9E5E492F8B45C46A6F021569 /* MijiaCore */ = {
+			isa = XCSwiftPackageProductDependency;
+			productName = MijiaCore;
+		};
+/* End XCSwiftPackageProductDependency section */
+	};
+	rootObject = 0324F3E39FB66EC9F94DAC6D /* Project object */;
+}

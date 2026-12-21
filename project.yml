@@ -1,0 +1,118 @@
+name: MiLight
+options:
+  deploymentTarget:
+    macOS: "14.0"
+packages:
+  MijiaCore:
+    path: Vendor/MijiaCore
+settings:
+  base:
+    SWIFT_VERSION: 6.0
+    CODE_SIGN_STYLE: Manual
+    CODE_SIGN_IDENTITY: "-"
+    DEVELOPMENT_TEAM: ""
+    ENABLE_HARDENED_RUNTIME: YES
+targets:
+  MiLight:
+    type: application
+    platform: macOS
+    sources: [App, Shared]
+    dependencies:
+      - package: MijiaCore
+      - target: MiLightWidget
+        embed: true
+      - target: MiLightControls
+        embed: true
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.milight.app
+        CODE_SIGN_ENTITLEMENTS: App/MiLight.entitlements
+    info:
+      path: App/Info.plist
+      properties:
+        LSUIElement: true
+        CFBundleDisplayName: Mi Light
+        CFBundleShortVersionString: 0.1.9
+        CFBundleVersion: "10"
+  MiLightWidget:
+    type: app-extension
+    platform: macOS
+    sources: [Widget, Shared]
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.milight.app.widget
+        CODE_SIGN_ENTITLEMENTS: Widget/MiLightWidget.entitlements
+        SWIFT_ACTIVE_COMPILATION_CONDITIONS: WIDGET
+        SKIP_INSTALL: YES
+    info:
+      path: Widget/Info.plist
+      properties:
+        CFBundleDisplayName: Mi Light
+        CFBundleShortVersionString: 0.1.9
+        CFBundleVersion: "10"
+        NSExtension:
+          NSExtensionPointIdentifier: com.apple.widgetkit-extension
+  MiLightControls:
+    type: app-extension
+    platform: macOS
+    deploymentTarget: "26.0"
+    sources:
+      - Controls
+      - Shared/Device.swift
+      - Shared/DeviceIntent.swift
+      - Shared/PowerBridge.swift
+      - Shared/ControlIconStyle.swift
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.milight.app.controls
+        CODE_SIGN_ENTITLEMENTS: Widget/MiLightWidget.entitlements
+        SWIFT_ACTIVE_COMPILATION_CONDITIONS: WIDGET
+        SKIP_INSTALL: YES
+    info:
+      path: Controls/Info.plist
+      properties:
+        CFBundleDisplayName: Mi Light
+        CFBundleShortVersionString: 0.1.9
+        CFBundleVersion: "10"
+        NSExtension:
+          NSExtensionPointIdentifier: com.apple.widgetkit-extension
+  MiLightModelTests:
+    type: bundle.unit-test
+    platform: macOS
+    sources:
+      - Tests
+      - App/PresentationSettings.swift
+      - Shared/Device.swift
+      - Shared/PowerBridge.swift
+      - Shared/DeviceIntent.swift
+      - Shared/ControlIconStyle.swift
+    dependencies:
+      - package: MijiaCore
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.milight.app.modeltests
+        GENERATE_INFOPLIST_FILE: YES
+        SWIFT_ACTIVE_COMPILATION_CONDITIONS: WIDGET
+schemes:
+  MiLight:
+    build:
+      targets:
+        MiLight: all
+    test:
+      targets:
+        - MiLightModelTests
+  MiLightWidget:
+    build:
+      targets:
+        MiLight: all
+        MiLightWidget: all
+    run:
+      executable: MiLightWidget
+
+  MiLightControls:
+    build:
+      targets:
+        MiLight: all
+        MiLightControls: all
+    run:
+      executable: MiLightControls

@@ -1,0 +1,10 @@
+[extend]
+useDefault = true
+
+# These are public upstream UserDefaults storage keys, not API credentials.
+[[allowlists]]
+description = "MijiaCore local capability and sensor preference keys"
+condition = "AND"
+paths = ['''Vendor/MijiaCore/Sources/MijiaCore/(HomeStore\+Capabilities|SafetyMonitor)\.swift$''']
+regexTarget = "secret"
+regexes = ['''^capability_miot_did_scopes_v1$''', '''^safety_sensor_edge_v1$''']
