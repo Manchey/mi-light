@@ -84,4 +84,8 @@ No credentials, private device IDs or real household screenshots belong in this 
 
 ## License
 
-Mi Light is MIT licensed. See [LICENSE](LICENSE) and [third-party notices](THIRD_PARTY_NOTICES.md). Xiaomi Home is a third-party service. Mi Light is an independent project.
+Mi Light is an independent, unofficial project for learning and technical exchange, licensed under the MIT License. See [LICENSE](LICENSE) and [third-party notices](THIRD_PARTY_NOTICES.md). Xiaomi Home is a third-party service.
+
+### Rights-holder contact
+
+We respect third-party intellectual property and service terms. If a rights holder believes that material in this project affects its legitimate rights, please contact the maintainer through GitHub Issues with details. We will promptly review the concern and immediately remove the relevant content or take appropriate takedown measures once the issue is confirmed.

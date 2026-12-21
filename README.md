@@ -8,7 +8,7 @@
 
 [English](README.en.md) · [功能介绍](#主要功能) · [安装](#构建与安装) · [设备支持](#设备支持) · [隐私与协议](#隐私与协议)
 
-> Mi Light 当前处于开发阶段，采用社区维护的米家云端接口。项目独立于小米和 Apple，未取得其官方授权或认证。云端接口和设备兼容性可能发生变化，使用前请了解[米家软件许可及服务协议](https://g.home.mi.com/views/user-terms.html?locale=zh-CN&type=userLicense)。
+> Mi Light 是面向学习与技术交流的非官方开源项目，当前采用社区维护的米家云端接口。项目独立于小米和 Apple，未取得其官方授权或认证。云端接口和设备兼容性可能发生变化，使用前请了解[米家软件许可及服务协议](https://g.home.mi.com/views/user-terms.html?locale=zh-CN&type=userLicense)。
 
 ## 界面预览
 
@@ -122,3 +122,7 @@ xcodebuild -project MiLight.xcodeproj -scheme MiLight -configuration Debug -deri
 Mi Light 使用 [MIT License](LICENSE)。项目复用 [MenuBarHome（原 MenuBarMijia）](https://github.com/jryang2026-code/MenuBarHome) 的 MijiaCore 模块，保留原作者版权及 MIT 许可证。感谢其扫码登录和 MIoT 设备适配工作，以及相关智能家居开源项目的技术探索。
 
 详细代码来源、固定版本和许可证见 [第三方声明](THIRD_PARTY_NOTICES.md)。
+
+### 权利人联系
+
+项目旨在促进技术学习和交流，尊重第三方的知识产权及服务规则。如权利人认为本项目中的内容涉及其合法权益，请通过 GitHub Issues 联系维护者，说明相关内容及依据。维护者将及时核实，并在确认问题后立即移除相关内容或采取必要的下架措施。
