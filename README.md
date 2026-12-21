@@ -62,13 +62,21 @@
 
 ## 构建与安装
 
+### 直接下载
+
+前往 [GitHub Releases](https://github.com/Manchey/mi-light/releases/latest) 下载 `MiLight-版本号-universal.dmg`。打开镜像并将 `MiLight.app` 拖入「应用程序」即可，无需安装器或额外运行时。通用包支持 Apple Silicon 和 Intel Mac。
+
+当前发布包采用临时签名，尚未完成 Apple 公证。首次打开时 macOS 可能会要求在「系统设置 → 隐私与安全性」中确认打开。请先核对 Releases 附带的 SHA-256 校验文件。
+
+### 从源码构建
+
 | 项目 | 要求 |
 | --- | --- |
 | macOS | 14 (Sonoma) 或更新版本 |
 | 控制中心 | macOS 26 (Tahoe) 或更新版本 |
 | Xcode | 26 或更新版本，Swift 6 |
 
-当前提供可构建的源码。克隆或下载本仓库后，在项目目录运行：
+克隆或下载本仓库后，在项目目录运行：
 
 ```bash
 xcodebuild -project MiLight.xcodeproj -scheme MiLight -configuration Debug -derivedDataPath build build
@@ -79,7 +87,7 @@ open ~/Applications/MiLight.app
 
 如需从 `project.yml` 重新生成工程，可先安装 XcodeGen 并执行 `xcodegen generate`。运行时无需 Python、Home Assistant 或独立后台服务器。
 
-本地开发包采用临时签名。面向其他 Mac 的正式安装包需配置 Developer ID 签名、App Group 及扩展授权，并完成 Apple 公证。GitHub Releases 与 Homebrew Cask 尚在规划中。
+本地开发包采用临时签名。面向其他 Mac 的正式安装包需配置 Developer ID 签名、App Group 及扩展授权，并完成 Apple 公证。Homebrew Cask 尚在规划中。
 
 ## 快速上手
 
@@ -101,6 +109,11 @@ open ~/Applications/MiLight.app
 - 小米的[软件许可及服务协议](https://g.home.mi.com/views/user-terms/user_license/zh/user_license.md)包含对未经授权的第三方客户端及其发布传播的限制。请了解适用条款。MIT 许可证授予本项目代码的使用权，第三方网络服务、商标和协议的权限由其各自权利人决定。
 
 ## 开发与测试
+
+GitHub Actions 在推送 `main` 或提交 Pull Request 后自动在 Apple Silicon 和 Intel runner 上运行测试，并构建通用 DMG。每次成功构建都提供 Actions Artifact；`main` 上出现新的应用版本号时，会自动创建对应的 GitHub Release 及 SHA-256 校验文件。已发布版本保留原有安装包。发布新版本时更新 `project.yml` 中主应用和两个扩展的版本及构建号，执行 `xcodegen generate`，提交并推送生成的工程和 plist。
+
+本地打包可执行 `scripts/build-dmg.sh`，DMG 输出到 `dist/`。
+
 
 ```bash
 xcodebuild -project MiLight.xcodeproj -scheme MiLight -configuration Debug -derivedDataPath build test

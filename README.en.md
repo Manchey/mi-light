@@ -27,6 +27,9 @@ Device support varies by firmware and region. The first release focuses on cloud
 
 ## Build and install
 
+Download `MiLight-<version>-universal.dmg` from [GitHub Releases](https://github.com/Manchey/mi-light/releases/latest), open the disk image, and drag Mi Light.app into Applications. The universal bundle supports Apple Silicon and Intel Macs and requires no installer. The current build is ad-hoc signed and has not been notarized; macOS may require approval in System Settings → Privacy & Security on first open. Each release includes a SHA-256 checksum.
+
+
 Requires macOS 14 or newer and Xcode 26. The checked-in Xcode project can be opened directly. To regenerate it from the project specification, install XcodeGen using Homebrew.
 
 ```sh
@@ -38,7 +41,7 @@ ditto build/Build/Products/Debug/MiLight.app ~/Applications/MiLight.app
 open ~/Applications/MiLight.app
 ```
 
-The local build is ad-hoc signed. Mi Light uses an unofficial Xiaomi cloud client API, and the MIoT device model does not itself grant authorization to use or redistribute that API. See the [Xiaomi Home terms](https://g.home.mi.com/views/user-terms.html?locale=zh-CN&type=userLicense) and [third-party notices](THIRD_PARTY_NOTICES.md). For distribution, configure a Developer ID signing identity, a registered app group and matching entitlements, sign the embedded extension and app, then notarize and staple the distribution. GitHub Releases and a Homebrew Cask are planned.
+The local build is ad-hoc signed. Mi Light uses an unofficial Xiaomi cloud client API, and the MIoT device model does not itself grant authorization to use or redistribute that API. See the [Xiaomi Home terms](https://g.home.mi.com/views/user-terms.html?locale=zh-CN&type=userLicense) and [third-party notices](THIRD_PARTY_NOTICES.md). For distribution, configure a Developer ID signing identity, a registered app group and matching entitlements, sign the embedded extension and app, then notarize and staple the distribution. A Homebrew Cask is planned.
 
 1. Open the light bulb icon in the menu bar.
 2. Select your Xiaomi Home region and scan the login QR code using Xiaomi Home.
@@ -53,6 +56,9 @@ Use the standalone sidebar to navigate all devices, favorites, active devices, r
 Click a device icon in the standalone panel to select a preset or enter a custom SF Symbol. Saving it updates the icon across the device panel, widgets and Control Center, including previously configured controls. Select Automatic to restore the inferred symbol.
 
 ## Verification
+
+GitHub Actions runs tests on Apple Silicon and Intel runners and builds a universal DMG on pushes to `main` and pull requests. A new app version on `main` is automatically published to GitHub Releases; subsequent builds of that version remain available as workflow artifacts. Update the version and build numbers in `project.yml`, regenerate the project with XcodeGen, and push to release a new version. Run `scripts/build-dmg.sh` to package locally.
+
 
 ```sh
 xcodebuild -project MiLight.xcodeproj -scheme MiLight -configuration Debug -derivedDataPath build test

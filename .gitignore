@@ -22,3 +22,5 @@ snapshot.json
 *credentials.json
 *accounts.json
 *.xcconfig.local
+
+/dist/

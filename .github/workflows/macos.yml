@@ -1,0 +1,107 @@
+name: macOS Build and Release
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: macos-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  build:
+    name: Test and build universal DMG
+    runs-on: macos-26
+    timeout-minutes: 30
+    outputs:
+      version: ${{ steps.package.outputs.version }}
+    steps:
+      - name: Checkout
+        uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6.1.0
+        with:
+          persist-credentials: false
+      - name: Check Xcode
+        run: xcodebuild -version
+      - name: Run tests
+        run: |
+          xcodebuild -project MiLight.xcodeproj -scheme MiLight -configuration Debug \
+            -destination 'platform=macOS,arch=arm64' -derivedDataPath build/test test
+      - name: Package DMG
+        id: package
+        run: |
+          scripts/build-dmg.sh dist
+          version=$(/usr/libexec/PlistBuddy -c 'Print CFBundleShortVersionString' build/dmg/Build/Products/Release/MiLight.app/Contents/Info.plist)
+          echo "version=$version" >> "$GITHUB_OUTPUT"
+      - name: Save build artifacts
+        uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f # v6.0.0
+        with:
+          name: MiLight-${{ steps.package.outputs.version }}-universal
+          path: |
+            dist/MiLight-${{ steps.package.outputs.version }}-universal.dmg
+            dist/MiLight-${{ steps.package.outputs.version }}-universal.dmg.sha256
+          if-no-files-found: error
+          retention-days: 14
+
+  test-intel:
+    name: Test on Intel Mac
+    runs-on: macos-26-intel
+    timeout-minutes: 35
+    steps:
+      - name: Checkout
+        uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6.1.0
+        with:
+          persist-credentials: false
+      - name: Run tests on x86_64
+        run: |
+          xcodebuild -project MiLight.xcodeproj -scheme MiLight -configuration Debug \
+            -destination 'platform=macOS,arch=x86_64' -derivedDataPath build/test-intel test
+
+  publish:
+    name: Publish new version
+    if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
+    needs: [build, test-intel]
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: write
+    steps:
+      - name: Download verified build
+        uses: actions/download-artifact@018cc2cf5baa6db3ef3c5f8a56943fffe632ef53 # v6.0.0
+        with:
+          name: MiLight-${{ needs.build.outputs.version }}-universal
+          path: dist
+      - name: Verify checksum and publish version
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+          VERSION: ${{ needs.build.outputs.version }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          filename="MiLight-${VERSION}-universal.dmg"
+          tag="v${VERSION}"
+          (cd dist && sha256sum --check "$filename.sha256")
+          # A published version is immutable. A subsequent push with the same
+          # version still creates a CI artifact, but never replaces its release.
+          if gh release view "$tag" >/dev/null 2>&1; then
+            echo "$tag already exists; download this build from Actions artifacts."
+            exit 0
+          fi
+          cat > release-notes.md <<'NOTES'
+          ### 下载与使用
+
+          下载 `MiLight-*-universal.dmg`，打开并将 Mi Light.app 拖入「应用程序」。同一个包支持 Apple Silicon 和 Intel Mac。
+
+          此构建使用临时签名，尚未完成 Apple 公证。首次启动可能需要在系统设置的「隐私与安全性」中确认打开。桌面及通知中心小组件要求 macOS 14+，控制中心开关要求 macOS 26+。
+
+          附带 SHA-256 校验文件。项目为独立非官方学习交流项目，请参阅 README 中的隐私与协议说明。
+          NOTES
+          gh release create "$tag" "dist/$filename" "dist/$filename.sha256" \
+            --target "$GITHUB_SHA" --title "Mi Light $VERSION" \
+            --notes-file release-notes.md --generate-notes
