@@ -88,7 +88,11 @@ struct Panel: View {
                 content
             }
         }
-        .background(Color(nsColor: .windowBackgroundColor))
+        // NSPopover supplies the platform material. Keep the SwiftUI content
+        // transparent so Tahoe can render its native glass behind the menu.
+        .background {
+            if standalone { Color(nsColor: .windowBackgroundColor) }
+        }
         .sheet(item: $editingIcon) { device in
             DeviceIconPicker(device: device, current: model.snapshot.deviceIcons?[device.id] ?? "") { symbol in
                 model.setDeviceIcon(device.id, symbol: symbol)
@@ -117,7 +121,7 @@ struct Panel: View {
     private var content: some View {
         VStack(spacing: 0) {
             header.padding(.horizontal, standalone ? 20 : 14).padding(.vertical, standalone ? 14 : 10)
-            Divider()
+            if standalone { Divider() }
             if let error = model.error {
                 Label(error, systemImage: "exclamationmark.circle")
                     .font(.caption).foregroundStyle(.red).frame(maxWidth: .infinity, alignment: .leading)
@@ -129,7 +133,7 @@ struct Panel: View {
                 } else {
                     filters.padding(.horizontal, standalone ? 20 : 14).padding(.vertical, standalone ? 12 : 9)
                     if standalone { deviceGrid } else { compactDeviceList }
-                    Divider()
+                    if standalone { Divider() }
                     footer.padding(.horizontal, standalone ? 20 : 14).padding(.vertical, standalone ? 10 : 8)
                 }
             } else {
@@ -212,8 +216,9 @@ struct Panel: View {
             Spacer()
             if model.busy { ProgressView().controlSize(.small).accessibilityLabel("正在同步") }
             if model.signedIn {
-                Button { Task { await model.refresh() } } label: { Image(systemName: "arrow.clockwise").frame(width: 20, height: 24) }
-                    .buttonStyle(.borderless).help("刷新状态").disabled(model.busy)
+                panelButton(action: { Task { await model.refresh() } }) {
+                    Image(systemName: "arrow.clockwise").frame(width: 22, height: 24)
+                }.help("刷新状态").disabled(model.busy)
             }
             Menu {
                 if let openStandalone { Button("打开独立面板", action: openStandalone) }
@@ -229,8 +234,38 @@ struct Panel: View {
                 }
                 Divider()
                 Button("退出 Mi Light") { NSApplication.shared.terminate(nil) }
-            } label: { Image(systemName: "ellipsis.circle").font(.system(size: 17)) }
-                .menuStyle(.borderlessButton).fixedSize().help("更多设置")
+            } label: {
+                Image(systemName: standalone ? "ellipsis.circle" : "ellipsis")
+                    .font(.system(size: 16, weight: .semibold))
+                    .frame(minWidth: 22, minHeight: 24)
+            }.menuStyle(.borderlessButton).fixedSize().help("更多设置")
+        }
+    }
+
+    /// System glass button styling is available on Tahoe. Earlier releases
+    /// retain their native borderless buttons inside the popover material.
+    @ViewBuilder private func panelButton<Label: View>(action: @escaping () -> Void, @ViewBuilder label: () -> Label) -> some View {
+        if #available(macOS 26.0, *), !standalone {
+            Button(action: action, label: label).buttonStyle(.glass).controlSize(.small)
+        } else {
+            Button(action: action, label: label).buttonStyle(.borderless)
+        }
+    }
+
+    @ViewBuilder private var searchField: some View {
+        let field = HStack(spacing: 7) {
+            Image(systemName: "magnifyingglass").foregroundStyle(.secondary)
+            TextField("搜索设备或房间", text: $search).textFieldStyle(.plain)
+            if !search.isEmpty {
+                Button { search = "" } label: { Image(systemName: "xmark.circle.fill").foregroundStyle(.secondary) }
+                    .buttonStyle(.plain).accessibilityLabel("清除搜索")
+            }
+        }.padding(.horizontal, 11).padding(.vertical, 8)
+        if #available(macOS 26.0, *), !standalone {
+            field.glassEffect(.regular, in: .capsule)
+        } else {
+            field.background(Color(nsColor: .controlBackgroundColor), in: RoundedRectangle(cornerRadius: 8))
+                .overlay { RoundedRectangle(cornerRadius: 8).strokeBorder(Color.primary.opacity(0.09)) }
         }
     }
 
@@ -245,16 +280,7 @@ struct Panel: View {
         VStack(spacing: 10) {
             HStack(spacing: 10) {
                 if !standalone && homes.count > 1 { homePicker.frame(maxWidth: 115) }
-                HStack(spacing: 7) {
-                    Image(systemName: "magnifyingglass").foregroundStyle(.secondary)
-                    TextField("搜索设备或房间", text: $search).textFieldStyle(.plain)
-                    if !search.isEmpty {
-                        Button { search = "" } label: { Image(systemName: "xmark.circle.fill").foregroundStyle(.secondary) }
-                            .buttonStyle(.plain).accessibilityLabel("清除搜索")
-                    }
-                }.padding(.horizontal, 9).padding(.vertical, 7)
-                    .background(Color(nsColor: .controlBackgroundColor), in: RoundedRectangle(cornerRadius: 7))
-                    .overlay { RoundedRectangle(cornerRadius: 7).strokeBorder(Color.primary.opacity(0.09)) }
+                searchField
                 if !standalone && rooms.count > 1 {
                     Picker("房间", selection: $compactRoom) {
                         Text("全部房间").tag(RoomKey?.none)
@@ -317,9 +343,9 @@ struct Panel: View {
                                                showRoom: section.id == "favorites")
                                 }
                             }
-                            .background(Color(nsColor: .controlBackgroundColor), in: RoundedRectangle(cornerRadius: 11))
-                            .clipShape(RoundedRectangle(cornerRadius: 11))
-                            .overlay { RoundedRectangle(cornerRadius: 11).strokeBorder(Color.primary.opacity(0.08)) }
+                            .background(Color.primary.opacity(0.045), in: RoundedRectangle(cornerRadius: 15))
+                            .clipShape(RoundedRectangle(cornerRadius: 15))
+                            .overlay { RoundedRectangle(cornerRadius: 15).strokeBorder(Color.primary.opacity(0.085)) }
                         }
                     }
                 }.padding(.horizontal, 14).padding(.top, 3).padding(.bottom, 12)
@@ -382,9 +408,9 @@ struct Panel: View {
             if standalone {
                 Text("收藏设备显示在小组件中")
             } else if let openStandalone {
-                Button(action: openStandalone) {
-                    Label("打开主窗口", systemImage: "macwindow")
-                }.buttonStyle(.borderless).foregroundStyle(.primary)
+                panelButton(action: openStandalone) {
+                    Label("打开主窗口", systemImage: "macwindow").padding(.horizontal, 3)
+                }.foregroundStyle(.primary)
             }
         }.font(.caption2).foregroundStyle(.secondary)
     }

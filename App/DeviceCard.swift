@@ -137,7 +137,7 @@ struct DeviceCard: View {
         .frame(height: (compact ? 54 : 70) + (visibleControls > 0 ? 15 + CGFloat(visibleControls) * 31 : 0), alignment: .top)
         .background {
             if compact {
-                device.isOn ? Color.orange.opacity(0.065) : Color.clear
+                device.isOn ? Color.orange.opacity(0.10) : Color.clear
             } else {
                 RoundedRectangle(cornerRadius: 13).fill(Color(nsColor: .controlBackgroundColor))
             }

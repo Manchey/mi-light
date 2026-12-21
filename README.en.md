@@ -17,7 +17,7 @@ The following illustrations are rendered from the actual SwiftUI views with synt
 
 ## Features
 
-- Open a resizable standalone device panel or a compact menu bar popover. Menu bar visibility and click behavior are saved across launches.
+- Open a resizable standalone device panel or a compact menu bar popover. Menu bar visibility and click behavior are saved across launches. On macOS 26, the menu bar popover uses the native Liquid Glass surface and controls.
 - Sign in with a Xiaomi Home QR code, discover homes, rooms and devices, and refresh cloud state.
 - Control power, brightness, color temperature, climate mode and target temperature, and purifier modes and speed when exposed by the device's MIoT specification.
 - Star favorite devices for small, medium and large widgets on the desktop or in Notification Center. Power controls run in the background and show distinct on/off tiles.

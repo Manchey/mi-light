@@ -30,6 +30,10 @@ final class StatusItemController: NSObject {
         }
 
         popover.behavior = .transient
+        // Let AppKit provide the native Tahoe glass and opening animation.
+        // A nil appearance follows the system's light/dark and material settings.
+        popover.appearance = nil
+        popover.animates = true
         popover.contentSize = NSSize(width: 440, height: 620)
         popover.contentViewController = NSHostingController(rootView:
             Panel(model: Model.shared, settings: settings, openStandalone: { [weak self] in
