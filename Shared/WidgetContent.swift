@@ -5,18 +5,33 @@ import AppIntents
 struct WidgetContent: View {
     var family: WidgetFamily
     var snapshot: Snapshot
+    var selectedIDs: [String]? = nil
     var devices: [Device] {
-        snapshot.widgetDevices
+        if let selectedIDs { return snapshot.widgetDevices(selectedIDs: selectedIDs) }
+        return snapshot.widgetDevices
+    }
+    private var heading: String {
+        guard selectedIDs != nil, !devices.isEmpty else { return "Mi Light" }
+        let rooms = Set(devices.map(\.room))
+        return rooms.count == 1 ? devices[0].room : "自选设备"
     }
     var body: some View {
+        if selectedIDs != nil, devices.count == 1, let device = devices.first {
+            singleDevice(device)
+        } else {
+            groupedDevices
+        }
+    }
+
+    private var groupedDevices: some View {
         VStack(alignment: .leading, spacing: 8) {
             HStack {
-                Image(systemName: "lightbulb.led.fill").foregroundStyle(.orange)
-                Text("Mi Light").font(.headline)
+                Image("MiLightMark").resizable().scaledToFit().frame(width: 19, height: 19)
+                Text(heading).font(.headline)
                 Spacer()
             }
             if devices.isEmpty {
-                Text("在 Mi Light 登录米家并星标常用设备")
+                Text(selectedIDs?.isEmpty == false ? "已选设备不可用，请编辑小组件" : "在 Mi Light 登录米家并选择常用设备")
                     .font(.caption).foregroundStyle(.secondary)
                 Spacer(minLength: 0)
             } else {
@@ -29,7 +44,7 @@ struct WidgetContent: View {
                 }
                 Spacer(minLength: 0)
                 if let message = snapshot.statusMessage {
-                    Label(message, systemImage: "exclamationmark.circle").font(.caption2).foregroundStyle(.secondary)
+                    Label(statusMessage(message), systemImage: "exclamationmark.circle").font(.caption2).foregroundStyle(.secondary)
                 } else {
                     HStack(spacing: 4) {
                         Image(systemName: "clock")
@@ -39,6 +54,54 @@ struct WidgetContent: View {
             }
         }
     }
+    private func statusMessage(_ message: String) -> String {
+        switch message {
+        case "Sign in again": "请重新登录"
+        case "Refresh failed": "状态可能已过期"
+        case "Control failed": "控制失败"
+        default: message
+        }
+    }
+
+    private func singleDevice(_ device: Device) -> some View {
+        let isOn = device.online && device.power?.boolean == true
+        let status = !device.online ? "离线" : device.power?.boolean == true ? "开启" : device.power?.boolean == false ? "关闭" : "未知"
+        return VStack(alignment: .leading, spacing: 5) {
+            HStack {
+                Image(systemName: snapshot.deviceIcon(device))
+                    .font(.system(size: 30, weight: .medium))
+                    .foregroundStyle(isOn ? Color.orange : .secondary)
+                    .frame(width: 38, height: 38)
+                Spacer()
+                if let power = device.power, power.writable, let on = power.boolean {
+                    Button(intent: SetDevicePowerIntent(device: device, on: !on)) {
+                        Image(systemName: "power").font(.system(size: 19, weight: .semibold))
+                            .foregroundStyle(isOn ? Color.primary : .secondary)
+                            .frame(width: 40, height: 40)
+                            .background(isOn ? Color.orange.opacity(0.70) : Color.primary.opacity(0.09), in: Circle())
+                    }
+                    .buttonStyle(.plain).disabled(!device.online)
+                    .accessibilityLabel("\(on ? "关闭" : "开启") \(snapshot.displayName(device))")
+                }
+            }
+            Spacer(minLength: 0)
+            Text(snapshot.displayName(device)).font(.headline).lineLimit(2)
+            HStack(spacing: 5) {
+                Circle().fill(isOn ? Color.orange : Color.secondary).frame(width: 6, height: 6)
+                Text(status).font(.subheadline.weight(.semibold))
+                if isOn, let control = device.presentationControls.first, let value = control.number {
+                    Text(control.displayValue(value)).font(.caption).foregroundStyle(.secondary).lineLimit(1)
+                }
+            }
+            if let message = snapshot.statusMessage {
+                Text(statusMessage(message)).font(.caption2).foregroundStyle(.secondary)
+            } else if snapshot.displayName(device) == device.name {
+                Text(device.room).font(.caption).foregroundStyle(.secondary).lineLimit(1)
+            }
+        }
+        .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .leading)
+    }
+
     private func row(_ device: Device) -> some View {
         let isOn = device.online && device.power?.boolean == true
         let status = !device.online ? "离线" : device.power?.boolean == true ? "开启" : device.power?.boolean == false ? "关闭" : "未知"
@@ -48,10 +111,10 @@ struct WidgetContent: View {
                 .foregroundStyle(accent)
                 .frame(width: 16)
             VStack(alignment: .leading, spacing: 3) {
-                Text(device.name).lineLimit(1).font(.caption.weight(.semibold))
+                Text(snapshot.displayName(device)).font(.caption.weight(.semibold)).lineLimit(1).minimumScaleFactor(0.8)
                 HStack(spacing: 4) {
                     Circle().fill(accent).frame(width: 5, height: 5)
-                    Text(status).font(.caption2.weight(.bold)).foregroundStyle(accent)
+                    Text(status).font(.caption2.weight(.semibold)).foregroundStyle(.primary)
                     if isOn,
                        let control = device.controls.first(where: { $0.name == "brightness" || $0.name == "target-temperature" }),
                        let value = control.number {
@@ -64,13 +127,13 @@ struct WidgetContent: View {
                 Button(intent: SetDevicePowerIntent(device: device, on: !on)) {
                     Image(systemName: "power")
                         .font(.system(size: 13, weight: .bold))
-                        .foregroundStyle(isOn ? .white : .secondary)
-                        .frame(width: 27, height: 27)
-                        .background(isOn ? Color.orange : Color.primary.opacity(0.09), in: Circle())
+                        .foregroundStyle(isOn ? Color.primary : .secondary)
+                        .frame(width: 28, height: 28)
+                        .background(isOn ? Color.orange.opacity(0.70) : Color.primary.opacity(0.09), in: Circle())
                 }
                 .buttonStyle(.plain)
                 .disabled(!device.online)
-                .accessibilityLabel("\(on ? "关闭" : "开启") \(device.name)")
+                .accessibilityLabel("\(on ? "关闭" : "开启") \(snapshot.displayName(device))")
             } else {
                 Image(systemName: "minus.circle").foregroundStyle(.secondary)
             }

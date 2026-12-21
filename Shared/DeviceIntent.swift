@@ -10,31 +10,50 @@ struct LightDeviceEntity: AppEntity {
     var id: String
     var name: String
     var room: String? = nil
+    var icon: String? = nil
 
-    init(id: String, name: String, room: String? = nil) {
+    init(id: String, name: String, room: String? = nil, icon: String? = nil) {
         self.id = id
         self.name = name
         self.room = room
+        self.icon = icon
     }
 
-    init(_ device: Device) {
-        self.init(id: device.id, name: device.name, room: device.room)
+    init(_ device: Device, displayName: String? = nil, icon: String? = nil) {
+        let name = displayName ?? device.name
+        self.init(id: device.id, name: name, room: name == device.name ? device.room : nil, icon: icon)
     }
 
     var displayRepresentation: DisplayRepresentation {
+        let image = icon.map { DisplayRepresentation.Image(systemName: $0) }
         if let room, !room.isEmpty {
-            return DisplayRepresentation(title: "\(name)", subtitle: "\(room)")
+            return DisplayRepresentation(title: "\(name)", subtitle: "\(room)", image: image)
         }
-        return DisplayRepresentation(title: "\(name)")
+        return DisplayRepresentation(title: "\(name)", image: image)
     }
 }
 
-struct DeviceQuery: EntityQuery {
+struct DeviceQuery: EntityStringQuery {
     func entities(for identifiers: [String]) async throws -> [LightDeviceEntity] {
-        Snapshot.load().devices.filter { identifiers.contains($0.id) }.map(LightDeviceEntity.init)
+        let snapshot = Snapshot.load()
+        return identifiers.compactMap { id in snapshot.devices.first { $0.id == id } }
+            .map { LightDeviceEntity($0, displayName: snapshot.displayName($0), icon: snapshot.deviceIcon($0)) }
     }
+
     func suggestedEntities() async throws -> [LightDeviceEntity] {
-        Snapshot.load().devices.filter { $0.power?.writable == true }.map(LightDeviceEntity.init)
+        let snapshot = Snapshot.load()
+        return snapshot.devices.filter { $0.power?.writable == true }
+            .map { LightDeviceEntity($0, displayName: snapshot.displayName($0), icon: snapshot.deviceIcon($0)) }
+    }
+
+    func entities(matching string: String) async throws -> [LightDeviceEntity] {
+        let snapshot = Snapshot.load()
+        return snapshot.devices.filter {
+            $0.power?.writable == true && ($0.name.localizedCaseInsensitiveContains(string)
+                || $0.room.localizedCaseInsensitiveContains(string)
+                || snapshot.displayName($0).localizedCaseInsensitiveContains(string)
+                || ($0.room + $0.name).localizedCaseInsensitiveContains(string))
+        }.map { LightDeviceEntity($0, displayName: snapshot.displayName($0), icon: snapshot.deviceIcon($0)) }
     }
 }
 

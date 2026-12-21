@@ -10,16 +10,22 @@ final class PresentationSettingsTests: XCTestCase {
         let settings = PresentationSettings(defaults: defaults)
         XCTAssertTrue(settings.menuBarVisible)
         XCTAssertFalse(settings.clickOpensWindow)
+        XCTAssertTrue(settings.compactMenuRows)
+        XCTAssertTrue(settings.coloredMenuBarIcon)
 
         var observed: [Bool] = []
         settings.onVisibilityChanged = { observed.append($0) }
         settings.menuBarVisible = false
         settings.menuBarVisible = false
         settings.clickOpensWindow = true
+        settings.compactMenuRows = false
+        settings.coloredMenuBarIcon = false
         XCTAssertEqual(observed, [false])
 
         let restored = PresentationSettings(defaults: defaults)
         XCTAssertFalse(restored.menuBarVisible)
         XCTAssertTrue(restored.clickOpensWindow)
+        XCTAssertFalse(restored.compactMenuRows)
+        XCTAssertFalse(restored.coloredMenuBarIcon)
     }
 }

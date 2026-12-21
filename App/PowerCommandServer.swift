@@ -54,6 +54,9 @@ final class PowerCommandServer {
             guard let (file, request) = requests.first else { return }
             // Claim before processing, so a change notification cannot replay it.
             guard (try? FileManager.default.removeItem(at: file)) != nil else { continue }
+            let started = Date()
+            let requestID = request.id.uuidString
+            Diagnostics.event("widget.host.received", ["request": requestID, "queue_ms": Diagnostics.milliseconds(since: request.createdAt)])
             let response: PowerResponse
             do {
                 guard Date().timeIntervalSince(request.createdAt) < PowerBridge.timeout else { throw PowerBridgeError.timeout }
@@ -63,10 +66,14 @@ final class PowerCommandServer {
                     try await Model.shared.toggle(request.deviceID)
                 }
                 response = PowerResponse(error: nil)
+                Diagnostics.event("widget.host.success", ["request": requestID, "duration_ms": Diagnostics.milliseconds(since: started)])
             } catch {
                 response = PowerResponse(error: error.localizedDescription)
+                Diagnostics.event("widget.host.failed", ["request": requestID, "duration_ms": Diagnostics.milliseconds(since: started),
+                                                         "error_type": Diagnostics.errorType(error)])
             }
-            try? bridge.write(response, to: bridge.responseURL(request.id))
+            do { try bridge.write(response, to: bridge.responseURL(request.id)) }
+            catch { Diagnostics.event("widget.host.response_failed", ["request": requestID, "error_type": Diagnostics.errorType(error)]) }
         }
     }
 }

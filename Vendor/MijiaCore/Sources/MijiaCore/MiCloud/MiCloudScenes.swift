@@ -1,10 +1,10 @@
 import Foundation
 
 public struct MiCloudScene: Codable, Equatable, Sendable {
-    let id: String
-    let name: String
-    let homeId: String
-    let ownerUid: String
+    public let id: String
+    public let name: String
+    public let homeId: String
+    public let ownerUid: String
 
     static func decode(_ result: JSONValue, homeId: String, ownerUid: String) -> [Self] {
         var seen = Set<String>()
@@ -33,7 +33,7 @@ public struct MiCloudScene: Codable, Equatable, Sendable {
     /// named one; otherwise, for a home this account owns, the logged-in user id — that account is
     /// the owner there, so its scenes stay reachable when the room page omits `uid`. A shared home
     /// without `uid` stays skipped: substituting the logged-in user would query someone else's home.
-    static func ownerUid(for room: MiRoom, userId: String) -> String? {
+    public static func ownerUid(for room: MiRoom, userId: String) -> String? {
         if let owner = room.ownerUid, !owner.isEmpty { return owner }
         if room.isSharedHome || userId.isEmpty { return nil }
         return userId

@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="3300" height="2200" viewBox="0 0 3300 2200">
+  <g id="Notes">
+    <rect id="artboard" width="3300" height="2200" fill="white"/>
+    <text id="template-version" x="3036" y="1933">Template v.2.0</text>
+  </g>
+  <g id="Guides" fill="none" stroke="#00AEEF" stroke-width="0.5">
+    <line id="Baseline-S" x1="263" x2="3036" y1="696" y2="696"/>
+    <line id="Capline-S" x1="263" x2="3036" y1="625.541" y2="625.541"/>
+    <line id="Baseline-M" x1="263" x2="3036" y1="1126" y2="1126"/>
+    <line id="Capline-M" x1="263" x2="3036" y1="1055.54" y2="1055.54"/>
+    <line id="Baseline-L" x1="263" x2="3036" y1="1556" y2="1556"/>
+    <line id="Capline-L" x1="263" x2="3036" y1="1485.54" y2="1485.54"/>
+    <line id="left-margin" x1="1405" x2="1405" y1="1030" y2="1150"/>
+    <line id="right-margin" x1="1495" x2="1495" y1="1030" y2="1150"/>
+  </g>
+  <g id="Symbols">
+    <g id="Regular-M" transform="translate(1404.1 1045.77) scale(0.9)" fill="black">
+      <path d="M72 48 C39 47 8 51 8 74 L8 85 C8 90 12 92 17 91 C27 90 36 80 43 70 C51 58 61 55 72 48 Z"/>
+      <path d="M46 50 C53 28 70 13 86 9 C91 8 94 11 94 16 L94 36 C94 43 88 46 81 47 C69 50 55 49 46 50 Z"/>
+    </g>
+  </g>
+</svg>

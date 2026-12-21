@@ -7,9 +7,6 @@ struct DevicePowerConfiguration: ControlConfigurationIntent {
     static let title: LocalizedStringResource = "Mi Light 米家设备"
     static let description = IntentDescription("选择要控制的米家设备。")
     @Parameter(title: "设备") var device: LightDeviceEntity?
-    @Parameter(title: "图标") var icon: ControlIconStyle?
-    @Parameter(title: "自定义 SF Symbol", description: "可输入任意有效的系统符号名称，例如 lamp.desk.fill。有效时优先于上方图标。")
-    var customSymbol: String?
 }
 
 @available(macOS 26.0, *)
@@ -41,21 +38,17 @@ struct DevicePowerControlProvider: AppIntentControlValueProvider {
     func previewValue(configuration: DevicePowerConfiguration) -> Value {
         let snapshot = Snapshot.load()
         let device = snapshot.devices.first { $0.id == configuration.device?.id }
-        return .init(device: configuration.device, name: device?.name ?? configuration.device?.name ?? "米家设备",
-                     icon: device.map { snapshot.deviceIcon($0, legacyName: configuration.customSymbol, legacyStyle: configuration.icon) } ?? "lightbulb.fill",
+        return .init(device: configuration.device, name: device.map { snapshot.displayName($0) } ?? configuration.device?.name ?? "米家设备",
+                     icon: device.map { snapshot.deviceIcon($0) } ?? "lightbulb.fill",
                      isOn: false, available: true)
     }
     func currentValue(configuration: DevicePowerConfiguration) async throws -> Value {
+        Diagnostics.event("control.value.requested")
         let snapshot = Snapshot.load()
         let device = snapshot.devices.first { $0.id == configuration.device?.id }
-        let name: String
-        if let device, snapshot.devices.filter({ $0.name == device.name }).count > 1 {
-            name = "\(device.room) · \(device.name)"
-        } else {
-            name = device?.name ?? configuration.device?.name ?? "选择米家设备"
-        }
+        let name = device.map { snapshot.displayName($0) } ?? configuration.device?.name ?? "选择米家设备"
         return .init(device: configuration.device, name: name,
-                     icon: device.map { snapshot.deviceIcon($0, legacyName: configuration.customSymbol, legacyStyle: configuration.icon) } ?? "power",
+                     icon: device.map { snapshot.deviceIcon($0) } ?? "power",
                      isOn: device?.power?.boolean == true,
                      available: device?.online == true && device?.power?.writable == true && device?.power?.boolean != nil)
     }
@@ -66,10 +59,18 @@ struct DevicePowerControl: ControlWidget {
     var body: some ControlWidgetConfiguration {
         AppIntentControlConfiguration(kind: "MiLight.DevicePower", provider: DevicePowerControlProvider()) { value in
             ControlWidgetToggle(isOn: value.isOn, action: ControlDevicePowerIntent(device: value.device)) {
-                Label(value.name, systemImage: value.icon)
+                Label {
+                    Text(value.name)
+                } icon: {
+                    if value.device == nil {
+                        Image("MiLightControlMark")
+                    } else {
+                        Image(systemName: value.icon)
+                    }
+                }
             } valueLabel: { on in
-                Text(on ? "开启" : "关闭")
-                    .controlWidgetStatus("\(value.name) · \(on ? "开启" : "关闭")")
+                Text(value.available ? (on ? "开启" : "关闭") : "不可用")
+                    .controlWidgetStatus("\(value.name) · \(value.available ? (on ? "开启" : "关闭") : "不可用")")
             }
             .tint(.orange)
             .disabled(!value.available)

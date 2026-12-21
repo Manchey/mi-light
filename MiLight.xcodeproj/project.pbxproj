@@ -7,32 +7,43 @@
 	objects = {
 
 /* Begin PBXBuildFile section */
+		046E51671E1B32F3E2B045C9 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 6BE4C023B6C08F4033E1B3F6 /* Assets.xcassets */; };
 		088786064AB45AE64F9B3196 /* ControlIconTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5933E77FB095CD91E134D80F /* ControlIconTests.swift */; };
 		10844D80C7847C8FB7E3D5D4 /* ControlIconStyle.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8F70023D67F78016CAFA2924 /* ControlIconStyle.swift */; };
 		1A3B6785833D8F5977A435E1 /* DeviceIntent.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1E29B4D52966AFFAC774F54A /* DeviceIntent.swift */; };
 		1CB9A0570DC9584D9DB9086E /* DeviceIntent.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1E29B4D52966AFFAC774F54A /* DeviceIntent.swift */; };
+		1F1310C652446436FA1CC43A /* BrandAssets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 46668E05068469A070736A14 /* BrandAssets.xcassets */; };
 		216F5BAE5B456DB0B71F916D /* PowerBridge.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7DC7C380D1740CF62BA31676 /* PowerBridge.swift */; };
 		21D39354DD958DA4ABFA14DD /* MijiaCore in Frameworks */ = {isa = PBXBuildFile; productRef = 2EAF96DA7922B5E4E1206883 /* MijiaCore */; };
 		252DB9A9C9ECB2DBF2C628D5 /* Device.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0D5890C3E97F9CE2665F9F8A /* Device.swift */; };
 		288EAE60015217BAA74E6133 /* DocumentationPreview.swift in Sources */ = {isa = PBXBuildFile; fileRef = 86AFA8E65C4274775DCFC575 /* DocumentationPreview.swift */; };
 		427628EA439808DE6CAEE80C /* Device.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0D5890C3E97F9CE2665F9F8A /* Device.swift */; };
 		42E9EA9A5865641D28635809 /* WidgetContent.swift in Sources */ = {isa = PBXBuildFile; fileRef = F620521E94C6036F5AE6578F /* WidgetContent.swift */; };
+		43355DC1500B2587BF941F6D /* BrandAssets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 46668E05068469A070736A14 /* BrandAssets.xcassets */; };
+		46A43183B4B1ADBC55060DF5 /* Diagnostics.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3EC3F4F03C5C9B00999A342B /* Diagnostics.swift */; };
 		4EDAE1CFA2859C1A32F39BDF /* ControlIconStyle.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8F70023D67F78016CAFA2924 /* ControlIconStyle.swift */; };
 		4F0A0A4F40514927401F670A /* DeviceIntent.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1E29B4D52966AFFAC774F54A /* DeviceIntent.swift */; };
 		5AE6D090CED8946535079B11 /* PresentationSettings.swift in Sources */ = {isa = PBXBuildFile; fileRef = EA2C00BD8B354F943E4E3173 /* PresentationSettings.swift */; };
 		5C73E96A7F48EBAA6C989866 /* PresentationSettingsTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2E8E060DC3B100502CA76065 /* PresentationSettingsTests.swift */; };
 		72ABF4D8BB21B2AFB2BA0264 /* MijiaCore in Frameworks */ = {isa = PBXBuildFile; productRef = 9E5E492F8B45C46A6F021569 /* MijiaCore */; };
+		76B442B5E567D8FA388FA480 /* SceneEditor.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2BB18E0D7F5CC81C442B9782 /* SceneEditor.swift */; };
+		7716F0FFB7297FD23400399B /* EnvironmentHistory.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9D05B2D35FE0B4B006A9A68D /* EnvironmentHistory.swift */; };
 		79070AA6CD8E868FD36EF3F2 /* PowerBridge.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7DC7C380D1740CF62BA31676 /* PowerBridge.swift */; };
 		7ABC046CA1CA2027904B69EE /* MiLight.swift in Sources */ = {isa = PBXBuildFile; fileRef = A1B0B8BC02E3A5A193CE3F70 /* MiLight.swift */; };
+		81D2A91DCCF258AF5162F338 /* BrandAssets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 46668E05068469A070736A14 /* BrandAssets.xcassets */; };
 		84E86FE7382477786EE803A4 /* DeviceIntent.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1E29B4D52966AFFAC774F54A /* DeviceIntent.swift */; };
+		880F48F48269561D5F8A4686 /* HangWatchdog.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2C26EED36E0F6F3E3B5AF96C /* HangWatchdog.swift */; };
 		8A7708DEC96D90AB5F8F9E6F /* ModelTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 412DFC7C191D9732F90A65A5 /* ModelTests.swift */; };
 		8CE0C42AD8DA9F1C86F5EE49 /* ControlIconStyle.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8F70023D67F78016CAFA2924 /* ControlIconStyle.swift */; };
+		94BAB7B669458274B2BC6595 /* Diagnostics.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3EC3F4F03C5C9B00999A342B /* Diagnostics.swift */; };
 		9840D6A588FEA568F735DEDC /* PowerBridge.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7DC7C380D1740CF62BA31676 /* PowerBridge.swift */; };
 		985E2E3518CE5F40ADD34D2C /* MiLightWidget.swift in Sources */ = {isa = PBXBuildFile; fileRef = E99288B427A56DF30EAE63E5 /* MiLightWidget.swift */; };
 		98CF918E19CD93FF16ABAF96 /* PresentationSettings.swift in Sources */ = {isa = PBXBuildFile; fileRef = EA2C00BD8B354F943E4E3173 /* PresentationSettings.swift */; };
 		9CAD6D5A89BEA0E5FF79EC22 /* PowerBridgeTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3E4BECCACE334E59F6117157 /* PowerBridgeTests.swift */; };
+		9D08416771D382E9754C6A77 /* Diagnostics.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3EC3F4F03C5C9B00999A342B /* Diagnostics.swift */; };
 		9E58C8A891037F77B25B0228 /* IntentTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = D618165DBEAFBB0B3CF531C4 /* IntentTests.swift */; };
 		9F6EC8E9F00DB3320B857788 /* WidgetContent.swift in Sources */ = {isa = PBXBuildFile; fileRef = F620521E94C6036F5AE6578F /* WidgetContent.swift */; };
+		A3B874AEC85451A6916172A1 /* Diagnostics.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3EC3F4F03C5C9B00999A342B /* Diagnostics.swift */; };
 		A9BECC511E0C503F4537C75F /* StatusItemController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 876C6B584906291F02C172CD /* StatusItemController.swift */; };
 		B5E5E4039FDE23094613EFCA /* Cloud.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4658C937D3AA83FC38509EF0 /* Cloud.swift */; };
 		BD23CA3174AA2AD76300C2D8 /* Device.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0D5890C3E97F9CE2665F9F8A /* Device.swift */; };
@@ -46,8 +57,12 @@
 		DC2C4FB2FEBAE48A2E542671 /* Panel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0BB11784000FB29E6C597633 /* Panel.swift */; };
 		DED0F6474A0E5DF56B48D3DC /* PowerBridge.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7DC7C380D1740CF62BA31676 /* PowerBridge.swift */; };
 		E0620A52D8FCB7EC7A4E978A /* DeviceCard.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7964047471A0B4627D185D5C /* DeviceCard.swift */; };
+		E096FEB26A983F851E09B754 /* EnvironmentPanel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1F2924C7FF43885A389ADCC4 /* EnvironmentPanel.swift */; };
+		F1727B2E971C3B4054CE1A12 /* CustomScene.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7C7713B0181EF06E7A7AF4C9 /* CustomScene.swift */; };
 		F3535B3CB268429DD3662E61 /* ControlIconStyle.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8F70023D67F78016CAFA2924 /* ControlIconStyle.swift */; };
 		F62C77F7F9F04C9FFDBFC125 /* DevicePowerControl.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1D2ABDD12DBB973C4A0E50E7 /* DevicePowerControl.swift */; };
+		F8742289BDB87E80C0C2C42B /* CustomScene.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7C7713B0181EF06E7A7AF4C9 /* CustomScene.swift */; };
+		FD678EA03BEDB4CA7CC69733 /* EnvironmentHistory.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9D05B2D35FE0B4B006A9A68D /* EnvironmentHistory.swift */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXContainerItemProxy section */
@@ -89,17 +104,24 @@
 		0D5890C3E97F9CE2665F9F8A /* Device.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Device.swift; sourceTree = "<group>"; };
 		1D2ABDD12DBB973C4A0E50E7 /* DevicePowerControl.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DevicePowerControl.swift; sourceTree = "<group>"; };
 		1E29B4D52966AFFAC774F54A /* DeviceIntent.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DeviceIntent.swift; sourceTree = "<group>"; };
+		1F2924C7FF43885A389ADCC4 /* EnvironmentPanel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = EnvironmentPanel.swift; sourceTree = "<group>"; };
 		25AA4F6D1F4032EE81E240AB /* MiLightControls.appex */ = {isa = PBXFileReference; explicitFileType = "wrapper.app-extension"; includeInIndex = 0; path = MiLightControls.appex; sourceTree = BUILT_PRODUCTS_DIR; };
+		2BB18E0D7F5CC81C442B9782 /* SceneEditor.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SceneEditor.swift; sourceTree = "<group>"; };
+		2C26EED36E0F6F3E3B5AF96C /* HangWatchdog.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HangWatchdog.swift; sourceTree = "<group>"; };
 		2E8E060DC3B100502CA76065 /* PresentationSettingsTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PresentationSettingsTests.swift; sourceTree = "<group>"; };
 		3E4BECCACE334E59F6117157 /* PowerBridgeTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PowerBridgeTests.swift; sourceTree = "<group>"; };
+		3EC3F4F03C5C9B00999A342B /* Diagnostics.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Diagnostics.swift; sourceTree = "<group>"; };
 		412DFC7C191D9732F90A65A5 /* ModelTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ModelTests.swift; sourceTree = "<group>"; };
 		4658C937D3AA83FC38509EF0 /* Cloud.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Cloud.swift; sourceTree = "<group>"; };
+		46668E05068469A070736A14 /* BrandAssets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = BrandAssets.xcassets; sourceTree = "<group>"; };
 		51F71C69C242CA95B74FB48D /* MiLightWidget.appex */ = {isa = PBXFileReference; explicitFileType = "wrapper.app-extension"; includeInIndex = 0; path = MiLightWidget.appex; sourceTree = BUILT_PRODUCTS_DIR; };
 		5933E77FB095CD91E134D80F /* ControlIconTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ControlIconTests.swift; sourceTree = "<group>"; };
 		5AA70912A48BD552EE831C04 /* MiLight.entitlements */ = {isa = PBXFileReference; lastKnownFileType = text.plist.entitlements; path = MiLight.entitlements; sourceTree = "<group>"; };
 		5F24BCEEBA9684B6D0F8644E /* DeviceIconPicker.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DeviceIconPicker.swift; sourceTree = "<group>"; };
 		6321B2896F594B40C84619C4 /* MiLight.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = MiLight.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		6BE4C023B6C08F4033E1B3F6 /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
 		7964047471A0B4627D185D5C /* DeviceCard.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DeviceCard.swift; sourceTree = "<group>"; };
+		7C7713B0181EF06E7A7AF4C9 /* CustomScene.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CustomScene.swift; sourceTree = "<group>"; };
 		7DC7C380D1740CF62BA31676 /* PowerBridge.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PowerBridge.swift; sourceTree = "<group>"; };
 		7F2CA2DE09019A177713F4CB /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist; path = Info.plist; sourceTree = "<group>"; };
 		86AFA8E65C4274775DCFC575 /* DocumentationPreview.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DocumentationPreview.swift; sourceTree = "<group>"; };
@@ -107,6 +129,7 @@
 		8F70023D67F78016CAFA2924 /* ControlIconStyle.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ControlIconStyle.swift; sourceTree = "<group>"; };
 		92FAC923676DCC9E16C6D3A4 /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist; path = Info.plist; sourceTree = "<group>"; };
 		9946124F2509F23671130102 /* Model.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Model.swift; sourceTree = "<group>"; };
+		9D05B2D35FE0B4B006A9A68D /* EnvironmentHistory.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = EnvironmentHistory.swift; sourceTree = "<group>"; };
 		A1B0B8BC02E3A5A193CE3F70 /* MiLight.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MiLight.swift; sourceTree = "<group>"; };
 		A50B04EAF5C9EF7A3A5FD264 /* MijiaCore */ = {isa = PBXFileReference; lastKnownFileType = folder; name = MijiaCore; path = Vendor/MijiaCore; sourceTree = SOURCE_ROOT; };
 		C8DB203A3BC4F657BECB9107 /* QRLoginTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = QRLoginTests.swift; sourceTree = "<group>"; };
@@ -205,9 +228,11 @@
 		B6156E277F460E2B877F8E1F /* Shared */ = {
 			isa = PBXGroup;
 			children = (
+				46668E05068469A070736A14 /* BrandAssets.xcassets */,
 				8F70023D67F78016CAFA2924 /* ControlIconStyle.swift */,
 				0D5890C3E97F9CE2665F9F8A /* Device.swift */,
 				1E29B4D52966AFFAC774F54A /* DeviceIntent.swift */,
+				3EC3F4F03C5C9B00999A342B /* Diagnostics.swift */,
 				7DC7C380D1740CF62BA31676 /* PowerBridge.swift */,
 				F620521E94C6036F5AE6578F /* WidgetContent.swift */,
 			);
@@ -217,10 +242,15 @@
 		EF677F52229835281FD444CD /* App */ = {
 			isa = PBXGroup;
 			children = (
+				6BE4C023B6C08F4033E1B3F6 /* Assets.xcassets */,
 				4658C937D3AA83FC38509EF0 /* Cloud.swift */,
+				7C7713B0181EF06E7A7AF4C9 /* CustomScene.swift */,
 				7964047471A0B4627D185D5C /* DeviceCard.swift */,
 				5F24BCEEBA9684B6D0F8644E /* DeviceIconPicker.swift */,
 				86AFA8E65C4274775DCFC575 /* DocumentationPreview.swift */,
+				9D05B2D35FE0B4B006A9A68D /* EnvironmentHistory.swift */,
+				1F2924C7FF43885A389ADCC4 /* EnvironmentPanel.swift */,
+				2C26EED36E0F6F3E3B5AF96C /* HangWatchdog.swift */,
 				D154EF41077433566C374494 /* Info.plist */,
 				5AA70912A48BD552EE831C04 /* MiLight.entitlements */,
 				A1B0B8BC02E3A5A193CE3F70 /* MiLight.swift */,
@@ -228,6 +258,7 @@
 				0BB11784000FB29E6C597633 /* Panel.swift */,
 				FA2ED964BA7B51C4AEA3E5AB /* PowerCommandServer.swift */,
 				EA2C00BD8B354F943E4E3173 /* PresentationSettings.swift */,
+				2BB18E0D7F5CC81C442B9782 /* SceneEditor.swift */,
 				876C6B584906291F02C172CD /* StatusItemController.swift */,
 			);
 			path = App;
@@ -241,6 +272,7 @@
 			buildConfigurationList = 554588E5C23C318075D0E29B /* Build configuration list for PBXNativeTarget "MiLightWidget" */;
 			buildPhases = (
 				E1A178D71423888BA6D58839 /* Sources */,
+				E674BF49C6885FEFD7EADA09 /* Resources */,
 			);
 			buildRules = (
 			);
@@ -277,6 +309,7 @@
 			buildConfigurationList = EC3E0AAF16A8750B20808026 /* Build configuration list for PBXNativeTarget "MiLightControls" */;
 			buildPhases = (
 				89DB398C7B5BB6E301E1B881 /* Sources */,
+				4D840355CFCEFA14FE648A23 /* Resources */,
 			);
 			buildRules = (
 			);
@@ -294,6 +327,7 @@
 			buildConfigurationList = CB2448738DC4E5262876D6FE /* Build configuration list for PBXNativeTarget "MiLight" */;
 			buildPhases = (
 				7CA52A1B17EAA22D2550ED86 /* Sources */,
+				8908AC2FF87A8A0924FDE2F5 /* Resources */,
 				60B1035F919758DC8CF645D8 /* Frameworks */,
 				F1473EA1D3E4780E1FEB604F /* Embed Foundation Extensions */,
 			);
@@ -363,6 +397,34 @@
 		};
 /* End PBXProject section */
 
+/* Begin PBXResourcesBuildPhase section */
+		4D840355CFCEFA14FE648A23 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				81D2A91DCCF258AF5162F338 /* BrandAssets.xcassets in Resources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		8908AC2FF87A8A0924FDE2F5 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				046E51671E1B32F3E2B045C9 /* Assets.xcassets in Resources */,
+				43355DC1500B2587BF941F6D /* BrandAssets.xcassets in Resources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		E674BF49C6885FEFD7EADA09 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				1F1310C652446436FA1CC43A /* BrandAssets.xcassets in Resources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXResourcesBuildPhase section */
+
 /* Begin PBXSourcesBuildPhase section */
 		7CA52A1B17EAA22D2550ED86 /* Sources */ = {
 			isa = PBXSourcesBuildPhase;
@@ -370,17 +432,23 @@
 			files = (
 				B5E5E4039FDE23094613EFCA /* Cloud.swift in Sources */,
 				4EDAE1CFA2859C1A32F39BDF /* ControlIconStyle.swift in Sources */,
+				F1727B2E971C3B4054CE1A12 /* CustomScene.swift in Sources */,
 				BD23CA3174AA2AD76300C2D8 /* Device.swift in Sources */,
 				E0620A52D8FCB7EC7A4E978A /* DeviceCard.swift in Sources */,
 				CBEE84EDA74AAF742E66409D /* DeviceIconPicker.swift in Sources */,
 				1CB9A0570DC9584D9DB9086E /* DeviceIntent.swift in Sources */,
+				9D08416771D382E9754C6A77 /* Diagnostics.swift in Sources */,
 				288EAE60015217BAA74E6133 /* DocumentationPreview.swift in Sources */,
+				7716F0FFB7297FD23400399B /* EnvironmentHistory.swift in Sources */,
+				E096FEB26A983F851E09B754 /* EnvironmentPanel.swift in Sources */,
+				880F48F48269561D5F8A4686 /* HangWatchdog.swift in Sources */,
 				7ABC046CA1CA2027904B69EE /* MiLight.swift in Sources */,
 				CF939284CE4D42CC1C8D87A8 /* Model.swift in Sources */,
 				DC2C4FB2FEBAE48A2E542671 /* Panel.swift in Sources */,
 				DED0F6474A0E5DF56B48D3DC /* PowerBridge.swift in Sources */,
 				D42AD5AA848E3CF0CB2D08EE /* PowerCommandServer.swift in Sources */,
 				98CF918E19CD93FF16ABAF96 /* PresentationSettings.swift in Sources */,
+				76B442B5E567D8FA388FA480 /* SceneEditor.swift in Sources */,
 				A9BECC511E0C503F4537C75F /* StatusItemController.swift in Sources */,
 				9F6EC8E9F00DB3320B857788 /* WidgetContent.swift in Sources */,
 			);
@@ -392,8 +460,11 @@
 			files = (
 				10844D80C7847C8FB7E3D5D4 /* ControlIconStyle.swift in Sources */,
 				088786064AB45AE64F9B3196 /* ControlIconTests.swift in Sources */,
+				F8742289BDB87E80C0C2C42B /* CustomScene.swift in Sources */,
 				427628EA439808DE6CAEE80C /* Device.swift in Sources */,
 				4F0A0A4F40514927401F670A /* DeviceIntent.swift in Sources */,
+				A3B874AEC85451A6916172A1 /* Diagnostics.swift in Sources */,
+				FD678EA03BEDB4CA7CC69733 /* EnvironmentHistory.swift in Sources */,
 				9E58C8A891037F77B25B0228 /* IntentTests.swift in Sources */,
 				8A7708DEC96D90AB5F8F9E6F /* ModelTests.swift in Sources */,
 				79070AA6CD8E868FD36EF3F2 /* PowerBridge.swift in Sources */,
@@ -412,6 +483,7 @@
 				BFC6CF373D61481ECD1C090B /* Device.swift in Sources */,
 				1A3B6785833D8F5977A435E1 /* DeviceIntent.swift in Sources */,
 				F62C77F7F9F04C9FFDBFC125 /* DevicePowerControl.swift in Sources */,
+				94BAB7B669458274B2BC6595 /* Diagnostics.swift in Sources */,
 				216F5BAE5B456DB0B71F916D /* PowerBridge.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
@@ -423,6 +495,7 @@
 				F3535B3CB268429DD3662E61 /* ControlIconStyle.swift in Sources */,
 				252DB9A9C9ECB2DBF2C628D5 /* Device.swift in Sources */,
 				84E86FE7382477786EE803A4 /* DeviceIntent.swift in Sources */,
+				46A43183B4B1ADBC55060DF5 /* Diagnostics.swift in Sources */,
 				985E2E3518CE5F40ADD34D2C /* MiLightWidget.swift in Sources */,
 				9840D6A588FEA568F735DEDC /* PowerBridge.swift in Sources */,
 				42E9EA9A5865641D28635809 /* WidgetContent.swift in Sources */,

@@ -32,8 +32,8 @@ targets:
       properties:
         LSUIElement: true
         CFBundleDisplayName: Mi Light
-        CFBundleShortVersionString: 0.1.10
-        CFBundleVersion: "11"
+        CFBundleShortVersionString: 0.1.11
+        CFBundleVersion: "13"
   MiLightWidget:
     type: app-extension
     platform: macOS
@@ -48,8 +48,8 @@ targets:
       path: Widget/Info.plist
       properties:
         CFBundleDisplayName: Mi Light
-        CFBundleShortVersionString: 0.1.10
-        CFBundleVersion: "11"
+        CFBundleShortVersionString: 0.1.11
+        CFBundleVersion: "13"
         NSExtension:
           NSExtensionPointIdentifier: com.apple.widgetkit-extension
   MiLightControls:
@@ -58,9 +58,11 @@ targets:
     deploymentTarget: "26.0"
     sources:
       - Controls
+      - Shared/BrandAssets.xcassets
       - Shared/Device.swift
       - Shared/DeviceIntent.swift
       - Shared/PowerBridge.swift
+      - Shared/Diagnostics.swift
       - Shared/ControlIconStyle.swift
     settings:
       base:
@@ -72,8 +74,8 @@ targets:
       path: Controls/Info.plist
       properties:
         CFBundleDisplayName: Mi Light
-        CFBundleShortVersionString: 0.1.10
-        CFBundleVersion: "11"
+        CFBundleShortVersionString: 0.1.11
+        CFBundleVersion: "13"
         NSExtension:
           NSExtensionPointIdentifier: com.apple.widgetkit-extension
   MiLightModelTests:
@@ -82,8 +84,11 @@ targets:
     sources:
       - Tests
       - App/PresentationSettings.swift
+      - App/CustomScene.swift
+      - App/EnvironmentHistory.swift
       - Shared/Device.swift
       - Shared/PowerBridge.swift
+      - Shared/Diagnostics.swift
       - Shared/DeviceIntent.swift
       - Shared/ControlIconStyle.swift
     dependencies:

@@ -47,11 +47,38 @@ enum Credentials {
     }
 }
 
+struct ManualScene: Identifiable, Sendable {
+    var cloud: MiCloudScene
+    var home: String
+    var id: String { "\(cloud.homeId):\(cloud.id)" }
+    var name: String { cloud.name }
+}
+
+struct SceneDiscovery: Sendable {
+    var scenes: [ManualScene]
+    var failedHomes: Int
+}
+
 actor Cloud {
     private let specs = MiotSpecStore()
     private var client: MiCloudClient?
-    func connect(_ session: MiSession) { client = MiCloudClient(session: session) }
-    func disconnect() { client = nil }
+    private var userID = ""
+    private var discoveredRooms: [MiRoom] = []
+    private var roomDiscoveryFailed = false
+
+    func connect(_ session: MiSession) {
+        client = MiCloudClient(session: session)
+        userID = session.userId
+        discoveredRooms = []
+        roomDiscoveryFailed = false
+    }
+
+    func disconnect() {
+        client = nil
+        userID = ""
+        discoveredRooms = []
+        roomDiscoveryFailed = false
+    }
     private func api() throws -> MiCloudClient {
         guard let client else { throw CloudError.login }
         return client
@@ -60,31 +87,88 @@ actor Cloud {
         let api = try api()
         let rooms = try await MiCloudDiscovery.rooms(api)
         let result = try await MiCloudDiscovery.devices(api, rooms: rooms.rooms, retryUnresolved: true)
-        let kinds = ["light", "air-conditioner", "air-purifier", "outlet", "switch", "plug"]
-        let properties = ["on", "switch-status", "brightness", "color-temperature", "target-temperature", "mode", "fan-level", "pm2.5-density", "electric-power"]
+        discoveredRooms = result.rooms
+        roomDiscoveryFailed = rooms.error != nil
+        let kinds = ["light", "air-conditioner", "air-purifier", "outlet", "switch", "plug", "television", "tv-box", "stb"]
+        let properties: Set<String> = ["on", "switch-status", "brightness", "color-temperature", "target-temperature", "mode", "fan-level", "electric-power"]
+        let televisionProperties: Set<String> = ["volume", "mute", "input-control"]
+        let televisionKinds: Set<String> = ["television", "tv-box", "stb"]
+        let environmental = EnvironmentMetric.propertyNames
         var devices: [Device] = []
         for record in result.devices {
             guard let spec = try? await specs.spec(model: record.model, specType: record.specType) else { continue }
             let kind = spec.shortName
-            guard kinds.contains(kind) else { continue }
-            let room = result.rooms.first { $0.dids.contains(record.did) || $0.dids.contains(record.miotDid) }
+            let controllable = kinds.contains(kind)
+            let room = result.rooms.first { $0.dids.contains(record.did) }
+                ?? result.rooms.first { $0.dids.contains(record.miotDid) }
             let childServices = Set(result.devices.filter { $0.splitParentDid == record.did }.compactMap(\.splitSiid))
             let services = spec.services.filter { service in
-                record.splitSiid.map { $0 == service.iid } ?? (!childServices.contains(service.iid) && (kinds.contains(service.shortName) || ["fan", "environment", "electricity"].contains(service.shortName)))
+                let withinDevice = record.splitSiid.map { $0 == service.iid } ?? !childServices.contains(service.iid)
+                return withinDevice
             }
             let controls = services.flatMap { service in
-                service.properties.filter { properties.contains($0.shortName) && $0.isReadable && !($0.shortName == "mode" && service.shortName == "switch") }.map { property in
+                let controlService = controllable && (kinds.contains(service.shortName)
+                    || ["fan", "environment", "electricity"].contains(service.shortName)
+                    || record.splitSiid != nil)
+                let televisionService = televisionKinds.contains(kind)
+                    && (televisionKinds.contains(service.shortName) || ["speaker", "remote-control"].contains(service.shortName))
+                let environmentService = service.shortName.contains("environment") || service.shortName.contains("sensor")
+                    || ["air-quality-monitor", "air-monitor", "air-purifier", "air-conditioner"].contains(service.shortName)
+                return service.properties.filter { property in
+                    guard property.isReadable else { return false }
+                    if environmentService && environmental.contains(property.shortName) { return true }
+                    if televisionService && televisionProperties.contains(property.shortName) { return true }
+                    return controlService && properties.contains(property.shortName)
+                        && !(property.shortName == "mode" && service.shortName == "switch")
+                }.map { property in
                     Control(did: record.miotDid, siid: service.iid, piid: property.iid, name: property.shortName,
                             title: property.description ?? property.shortName, writable: property.isWritable,
-                            range: property.valueRange, options: property.valueList?.map { .init(value: $0.value, title: $0.description) })
+                            range: property.valueRange, options: property.valueList?.map { .init(value: $0.value, title: $0.description) }, unit: property.unit)
                 }
             }
-            guard !controls.isEmpty else { continue }
+            let shutdown: DeviceAction?
+            if televisionKinds.contains(kind) {
+                let candidates = services.filter { televisionKinds.contains($0.shortName) || $0.shortName == "remote-control" }
+                shutdown = candidates.compactMap { service in
+                    service.actions.first { $0.shortName == "turn-off" && $0.inputProperties.isEmpty }
+                        .map { DeviceAction(did: record.miotDid, siid: service.iid, aiid: $0.iid) }
+                }.first
+            } else {
+                shutdown = nil
+            }
+            guard !controls.isEmpty || shutdown != nil else { continue }
             devices.append(Device(id: record.did, name: record.name, home: room?.homeName ?? "Home", room: room?.name ?? "Other",
-                                  kind: kind, online: record.isOnline, controls: controls))
+                                  kind: controllable ? kind : "environment-sensor", online: record.isOnline, controls: controls,
+                                  roomIdentifier: room.flatMap { $0.homeId.isEmpty || $0.id.isEmpty ? nil : "\($0.homeId):\($0.id)" },
+                                  shutdownAction: shutdown))
         }
         return try await refresh(devices)
     }
+    func discoverScenes() async throws -> SceneDiscovery {
+        let api = try api()
+        var seen = Set<String>()
+        var scenes: [ManualScene] = []
+        var failures = roomDiscoveryFailed ? 1 : 0
+
+        for room in discoveredRooms where !room.homeId.isEmpty && !seen.contains(room.homeId) {
+            guard let owner = MiCloudScene.ownerUid(for: room, userId: userID) else { continue }
+            seen.insert(room.homeId)
+            do {
+                let items = try await api.manualScenes(homeId: room.homeId, ownerUid: owner)
+                scenes += items.map { ManualScene(cloud: $0, home: room.homeName) }
+            } catch MiCloudError.sessionExpired {
+                throw MiCloudError.sessionExpired
+            } catch {
+                failures += 1
+            }
+        }
+        return .init(scenes: scenes, failedHomes: failures)
+    }
+
+    func runScene(_ scene: ManualScene) async throws {
+        try await api().runManualScene(scene.cloud)
+    }
+
     func refresh(_ devices: [Device]) async throws -> [Device] {
         let api = try api()
         let keys = Array(Set(devices.flatMap { $0.controls.map { MiotPropKey(did: $0.did, siid: $0.siid, piid: $0.piid) } }))
@@ -102,6 +186,10 @@ actor Cloud {
             return updated
         }
     }
+    func shutdown(_ action: DeviceAction) async throws {
+        try await api().action(.init(did: action.did, siid: action.siid, aiid: action.aiid))
+    }
+
     func write(_ control: Control, value: JSONValue) async throws {
         guard control.writable else { throw CloudError.unknown }
         if let number = value.doubleValue {

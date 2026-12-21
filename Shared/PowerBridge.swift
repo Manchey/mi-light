@@ -58,21 +58,30 @@ struct PowerBridge: Sendable {
         let request = PowerRequest(id: UUID(), deviceID: deviceID, on: on, createdAt: Date())
         let requestFile = requestURL(request.id)
         let responseFile = responseURL(request.id)
-        try write(request, to: requestFile)
-        defer {
-            try? FileManager.default.removeItem(at: requestFile)
-            try? FileManager.default.removeItem(at: responseFile)
-        }
-        try await startHost()
-        while Date().timeIntervalSince(request.createdAt) < Self.timeout {
-            try Task.checkCancellation()
-            if let data = try? Data(contentsOf: responseFile),
-               let response = try? JSONDecoder().decode(PowerResponse.self, from: data) {
-                if let error = response.error { throw PowerBridgeError.failed(error) }
-                return
+        let requestID = request.id.uuidString
+        Diagnostics.event("widget.request.start", ["request": requestID, "operation": on.map { $0 ? "on" : "off" } ?? "toggle"])
+        do {
+            try write(request, to: requestFile)
+            defer {
+                try? FileManager.default.removeItem(at: requestFile)
+                try? FileManager.default.removeItem(at: responseFile)
             }
-            try await Task.sleep(for: .milliseconds(150))
+            try await startHost()
+            while Date().timeIntervalSince(request.createdAt) < Self.timeout {
+                try Task.checkCancellation()
+                if let data = try? Data(contentsOf: responseFile),
+                   let response = try? JSONDecoder().decode(PowerResponse.self, from: data) {
+                    if let error = response.error { throw PowerBridgeError.failed(error) }
+                    Diagnostics.event("widget.request.success", ["request": requestID, "duration_ms": Diagnostics.milliseconds(since: request.createdAt)])
+                    return
+                }
+                try await Task.sleep(for: .milliseconds(150))
+            }
+            throw PowerBridgeError.timeout
+        } catch {
+            Diagnostics.event("widget.request.failed", ["request": requestID, "duration_ms": Diagnostics.milliseconds(since: request.createdAt),
+                                                        "error_type": Diagnostics.errorType(error)])
+            throw error
         }
-        throw PowerBridgeError.timeout
     }
 }

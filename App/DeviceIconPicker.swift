@@ -3,6 +3,7 @@ import SwiftUI
 struct DeviceIconPicker: View {
     var device: Device
     var current: String
+    var displayName: String? = nil
     var save: (String) -> Void
     @Environment(\.dismiss) private var dismiss
     @State private var selection = ""
@@ -20,7 +21,7 @@ struct DeviceIconPicker: View {
     }
     var body: some View {
         VStack(alignment: .leading, spacing: 14) {
-            Text("更改图标 · \(device.name)").font(.title2.bold())
+            Text("更改图标 · \(displayName ?? device.name)").font(.title2.bold())
             HStack {
                 Image(systemName: ControlIconStyle.resolve(customName: selection, selected: nil, automatic: device.suggestedControlIcon))
                     .font(.system(size: 30)).foregroundStyle(.orange).frame(width: 48, height: 48)
