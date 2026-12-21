@@ -25,7 +25,7 @@ fi
 for binary in "$app/Contents/MacOS/MiLight" \
     "$app/Contents/PlugIns/MiLightWidget.appex/Contents/MacOS/MiLightWidget" \
     "$app/Contents/PlugIns/MiLightControls.appex/Contents/MacOS/MiLightControls"; do
-    lipo -verify_arch arm64 x86_64 "$binary"
+    lipo "$binary" -verify_arch arm64 x86_64
 done
 for extension in MiLightWidget MiLightControls; do
     extension_version=$(/usr/libexec/PlistBuddy -c 'Print CFBundleShortVersionString' "$app/Contents/PlugIns/$extension.appex/Contents/Info.plist")

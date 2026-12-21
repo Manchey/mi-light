@@ -89,9 +89,24 @@ jobs:
           (cd dist && sha256sum --check "$filename.sha256")
           # A published version is immutable. A subsequent push with the same
           # version still creates a CI artifact, but never replaces its release.
-          if gh release view "$tag" >/dev/null 2>&1; then
-            echo "$tag already exists; download this build from Actions artifacts."
-            exit 0
+          if release=$(gh release view "$tag" --json isDraft,targetCommitish,assets 2>/dev/null); then
+            if [[ $(jq -r '.isDraft' <<< "$release") == true ]]; then
+              if [[ $(jq -r '.targetCommitish' <<< "$release") != "$GITHUB_SHA" ]]; then
+                echo "A draft for $tag exists for another commit. Bump the app version." >&2
+                exit 1
+              fi
+              gh release upload "$tag" "dist/$filename" "dist/$filename.sha256" --clobber
+              gh release edit "$tag" --draft=false
+              exit 0
+            fi
+            if jq -e --arg dmg "$filename" --arg checksum "$filename.sha256" \
+              '([.assets[].name] | index($dmg) != null) and ([.assets[].name] | index($checksum) != null)' \
+              <<< "$release" >/dev/null; then
+              echo "$tag already exists; this build is available from Actions artifacts."
+              exit 0
+            fi
+            echo "Existing release $tag is missing its assets. Review it before proceeding." >&2
+            exit 1
           fi
           cat > release-notes.md <<'NOTES'
           ### 下载与使用
@@ -104,4 +119,5 @@ jobs:
           NOTES
           gh release create "$tag" "dist/$filename" "dist/$filename.sha256" \
             --target "$GITHUB_SHA" --title "Mi Light $VERSION" \
-            --notes-file release-notes.md --generate-notes
+            --notes-file release-notes.md --generate-notes --draft
+          gh release edit "$tag" --draft=false

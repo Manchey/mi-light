@@ -1,5 +1,7 @@
 # Mi Light
 
+[![macOS Build and Release](https://github.com/Manchey/mi-light/actions/workflows/macos.yml/badge.svg)](https://github.com/Manchey/mi-light/actions/workflows/macos.yml)
+
 A native macOS menu bar app for Xiaomi Home devices, with WidgetKit widgets and App Intents. No Home Assistant or additional runtime is required.
 
 [简体中文](README.md)

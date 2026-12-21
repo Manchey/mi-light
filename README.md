@@ -1,5 +1,7 @@
 # Mi Light
 
+[![macOS Build and Release](https://github.com/Manchey/mi-light/actions/workflows/macos.yml/badge.svg)](https://github.com/Manchey/mi-light/actions/workflows/macos.yml)
+
 **Mac 上的米家智能家居控制面板。**
 
 无需部署 Home Assistant，使用米家 App 扫码即可同步家庭、房间和设备。通过原生 macOS 菜单栏、独立窗口、桌面与通知中心小组件，以及系统控制中心，随手开关灯光、空调和其他兼容设备。
@@ -113,7 +115,6 @@ open ~/Applications/MiLight.app
 GitHub Actions 在推送 `main` 或提交 Pull Request 后自动在 Apple Silicon 和 Intel runner 上运行测试，并构建通用 DMG。每次成功构建都提供 Actions Artifact；`main` 上出现新的应用版本号时，会自动创建对应的 GitHub Release 及 SHA-256 校验文件。已发布版本保留原有安装包。发布新版本时更新 `project.yml` 中主应用和两个扩展的版本及构建号，执行 `xcodegen generate`，提交并推送生成的工程和 plist。
 
 本地打包可执行 `scripts/build-dmg.sh`，DMG 输出到 `dist/`。
-
 
 ```bash
 xcodebuild -project MiLight.xcodeproj -scheme MiLight -configuration Debug -derivedDataPath build test
