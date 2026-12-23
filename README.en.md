@@ -29,7 +29,7 @@ The following illustrations are rendered from the actual SwiftUI views with synt
 ## Features
 
 - Open a resizable standalone device panel or a compact menu bar popover. Menu bar visibility, click behavior, compact display, and color or monochrome icon preferences are saved across launches. The colored icon lights up orange when a device is on. The standalone window uses a native search and refresh toolbar. On macOS 26, the menu bar popover uses a native Regular Liquid Glass window surface and system controls.
-- Sign in with a Xiaomi Home QR code, discover homes, rooms and devices, and refresh cloud state.
+- Sign in with a Xiaomi Home QR code, discover homes, rooms and devices, and refresh cloud state. Room assignments refresh every minute and the full device list is synchronized every five minutes.
 - Control power, brightness, color temperature, climate mode and target temperature, and purifier modes and speed when exposed by the device's MIoT specification.
 - Compatible televisions and TV boxes support volume, mute, input selection, and shutdown where the MIoT specification exposes these controls.
 - Create local scenes that combine devices across rooms, specify their desired power states, and run manual Xiaomi Home scenes.
@@ -69,7 +69,7 @@ Use the panel’s **…** menu to hide or restore the Mi Light menu bar icon and
 
 Use the standalone sidebar to navigate all devices, favorites, active devices, rooms, and account settings. Device properties are directly editable on the cards. In the menu bar panel, favorites appear first, with the remaining devices grouped by room. Filter by room or status, and click the disclosure arrow to expand controls in place.
 
-Use Command-F to search, Command-Comma for settings, and the device card context menu to move a favorite to the top. Adjust brightness and color temperature directly with sliders. Click a device icon in the standalone panel to select a preset or enter a custom SF Symbol. Saving it updates the icon across the device panel, widgets and Control Center, including previously configured controls. Select Automatic to restore the inferred symbol.
+Use Command-F to search, Command-Comma for settings, and the device card context menu to move a favorite to the top. Adjust brightness and color temperature continuously with sliders. Click a device icon in the standalone panel to select a preset or enter a custom SF Symbol. Saving it updates the icon across the device panel, widgets and Control Center, including previously configured controls. Select Automatic to restore the inferred symbol.
 
 ## Local diagnostics
 

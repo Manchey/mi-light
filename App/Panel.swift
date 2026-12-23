@@ -306,9 +306,9 @@ struct Panel: View {
             Spacer(minLength: 8)
             if model.busy { ProgressView().controlSize(.small).accessibilityLabel("正在同步") }
             if !standalone && model.signedIn {
-                panelButton(action: { Task { await model.refresh() } }) {
+                panelButton(action: { Task { await model.sync() } }) {
                     Image(systemName: "arrow.clockwise").frame(width: 28, height: 28)
-                }.help("刷新状态").disabled(model.busy || !model.deviceOperations.isEmpty || model.runningScene != nil)
+                }.help("同步家庭、房间和设备状态").disabled(model.busy || !model.deviceOperations.isEmpty || model.runningScene != nil)
             }
             if !standalone {
                 Menu {

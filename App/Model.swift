@@ -27,6 +27,9 @@ final class Model {
     var region = "cn"
     private var loginTask: Task<Void, Never>?
     private var lastWidgetReload = Date.distantPast
+    private var lastDeviceDiscovery = Date.distantPast
+    private(set) var sliderValues: [String: [String: Double]] = [:]
+    private var pendingSliderValues: [String: [String: Double]] = [:]
 
     init(snapshot: Snapshot = .load()) {
         self.snapshot = snapshot
@@ -125,6 +128,7 @@ final class Model {
         defer { busy = false }
         do {
             snapshot.devices = try await cloud.discover()
+            lastDeviceDiscovery = Date()
             NSLog("Mi Light synced %d supported devices", snapshot.devices.count)
             snapshot.updated = Date()
             snapshot.statusMessage = nil
@@ -153,6 +157,14 @@ final class Model {
             handleSyncFailure(error)
         }
     }
+    func refreshPeriodically() async {
+        if Date().timeIntervalSince(lastDeviceDiscovery) >= 300 {
+            await sync()
+        } else {
+            await refresh()
+        }
+    }
+
     func refresh() async {
         guard signedIn, !busy, deviceOperations.isEmpty, runningScene == nil else {
             if signedIn { Diagnostics.event("cloud.refresh.skipped", ["busy": String(busy), "operations": String(deviceOperations.count), "scene_running": String(runningScene != nil)]) }
@@ -165,7 +177,8 @@ final class Model {
         do {
             let previous = snapshot.devices
             let hadError = snapshot.statusMessage != nil
-            snapshot.devices = try await cloud.refresh(snapshot.devices)
+            let located = try await cloud.refreshLocations(snapshot.devices)
+            snapshot.devices = try await cloud.refresh(located)
             snapshot.updated = Date()
             snapshot.statusMessage = nil
             recordEnvironment(snapshot.devices)
@@ -364,6 +377,90 @@ final class Model {
             lastWidgetReload = Date()
         }
     }
+    func canAdjustSlider(_ device: Device) -> Bool {
+        device.online && (sliderValues[device.id] != nil || !isDeviceBusy(device))
+    }
+
+    func adjustSlider(deviceID: String, controlID: String, value: Double) {
+        guard signedIn, let device = snapshot.devices.first(where: { $0.id == deviceID }),
+              canAdjustSlider(device),
+              let control = device.controls.first(where: { $0.id == controlID }),
+              control.writable, value != (sliderValues[deviceID]?[controlID] ?? control.number) else { return }
+        let isNew = sliderValues[deviceID] == nil
+        sliderValues[deviceID, default: [:]][controlID] = value
+        pendingSliderValues[deviceID, default: [:]][controlID] = value
+        guard isNew else { return }
+        deviceOperations[deviceID] = "正在调整"
+        deviceErrors[deviceID] = nil
+        Task { await drainSliderValues(deviceID: deviceID) }
+    }
+
+    // Serialize writes per device and retain only the newest value for each
+    // property while a request is in flight. Confirm the final values once the
+    // stream is quiet, so slow readbacks do not block pointer movement.
+    private func drainSliderValues(deviceID: String) async {
+        defer {
+            pendingSliderValues[deviceID] = nil
+            sliderValues[deviceID] = nil
+            deviceOperations[deviceID] = nil
+        }
+        let started = Date()
+        Diagnostics.event("device.slider.start")
+        do {
+            while busy { try await Task.sleep(for: .milliseconds(100)) }
+            while signedIn {
+                let pending = pendingSliderValues.removeValue(forKey: deviceID) ?? [:]
+                guard var device = snapshot.devices.first(where: { $0.id == deviceID }) else { throw CloudError.unknown }
+                for (controlID, value) in pending.sorted(by: { $0.key < $1.key }) {
+                    guard let index = device.controls.firstIndex(where: { $0.id == controlID }) else { throw CloudError.unknown }
+                    try await cloud.write(device.controls[index], value: .number(value), confirm: false)
+                    device.controls[index].number = value
+                    mergeDevice(device)
+                }
+                // Bound the write rate, including rapid keyboard or trackpad changes.
+                try await Task.sleep(for: .milliseconds(180))
+                if pendingSliderValues[deviceID] != nil { continue }
+
+                let expected = sliderValues[deviceID] ?? [:]
+                var confirmed = false
+                for _ in 0..<8 {
+                    if pendingSliderValues[deviceID] != nil { break }
+                    if let actual = try await cloud.refresh([device]).first,
+                       actual.online,
+                       expected.allSatisfy({ id, value in
+                           actual.controls.first(where: { $0.id == id })?.number == value
+                       }) {
+                        // A newer drag may have arrived during the read.
+                        if pendingSliderValues[deviceID] == nil {
+                            mergeDevice(actual)
+                            recordEnvironment([actual])
+                            confirmed = true
+                        }
+                        break
+                    }
+                    if pendingSliderValues[deviceID] != nil { break }
+                    try await Task.sleep(for: .milliseconds(500))
+                }
+                if pendingSliderValues[deviceID] != nil { continue }
+                guard confirmed else { throw CloudError.unavailable }
+                if snapshot.statusMessage == "Control failed" { snapshot.statusMessage = nil }
+                try publish()
+                Diagnostics.event("device.slider.success", ["duration_ms": Diagnostics.milliseconds(since: started)])
+                return
+            }
+        } catch {
+            Diagnostics.event("device.slider.failed", ["error_type": Diagnostics.errorType(error)])
+            if let cloudError = error as? MiCloudError, cloudError == .sessionExpired {
+                handleSyncFailure(error)
+            } else if signedIn, let device = snapshot.devices.first(where: { $0.id == deviceID }),
+                      let actual = try? await cloud.refresh([device]).first {
+                mergeDevice(actual)
+            }
+            deviceErrors[deviceID] = error.localizedDescription
+            try? publish()
+        }
+    }
+
     func set(deviceID: String, controlID: String, value: JSONValue) async throws {
         try await executeDeviceOperation(deviceID: deviceID, controlID: controlID, value: value)
     }

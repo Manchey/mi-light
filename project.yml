@@ -32,8 +32,8 @@ targets:
       properties:
         LSUIElement: true
         CFBundleDisplayName: Mi Light
-        CFBundleShortVersionString: 0.1.11
-        CFBundleVersion: "13"
+        CFBundleShortVersionString: 0.1.12
+        CFBundleVersion: "14"
   MiLightWidget:
     type: app-extension
     platform: macOS
@@ -48,8 +48,8 @@ targets:
       path: Widget/Info.plist
       properties:
         CFBundleDisplayName: Mi Light
-        CFBundleShortVersionString: 0.1.11
-        CFBundleVersion: "13"
+        CFBundleShortVersionString: 0.1.12
+        CFBundleVersion: "14"
         NSExtension:
           NSExtensionPointIdentifier: com.apple.widgetkit-extension
   MiLightControls:
@@ -74,8 +74,8 @@ targets:
       path: Controls/Info.plist
       properties:
         CFBundleDisplayName: Mi Light
-        CFBundleShortVersionString: 0.1.11
-        CFBundleVersion: "13"
+        CFBundleShortVersionString: 0.1.12
+        CFBundleVersion: "14"
         NSExtension:
           NSExtensionPointIdentifier: com.apple.widgetkit-extension
   MiLightModelTests:

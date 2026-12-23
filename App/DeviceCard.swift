@@ -303,8 +303,8 @@ struct DeviceCard: View {
 }
 
 
-// Keep a local drag value and submit once the pointer is released. A short
-// delay also coalesces keyboard adjustments into a single cloud write.
+// The model owns the latest requested value and coalesces cloud writes, so
+// closing the panel or scrolling a row off-screen cannot lose the final value.
 private struct DeviceValueSlider: View {
     var device: Device
     var control: Control
@@ -312,37 +312,28 @@ private struct DeviceValueSlider: View {
     var value: Double
     var range: ClosedRange<Double>
     var step: Double
-    @State private var draft: Double?
-    @State private var editing = false
-    @State private var submitting = false
+
+    private var displayedValue: Double {
+        model.sliderValues[device.id]?[control.id] ?? value
+    }
 
     var body: some View {
         HStack(spacing: 8) {
             Slider(value: Binding(get: {
-                min(range.upperBound, max(range.lowerBound, draft ?? value))
+                min(range.upperBound, max(range.lowerBound, displayedValue))
             }, set: { newValue in
                 let snapped = range.lowerBound + ((newValue - range.lowerBound) / step).rounded() * step
-                draft = min(range.upperBound, max(range.lowerBound, snapped))
-            }), in: range, label: {
+                model.adjustSlider(deviceID: device.id, controlID: control.id,
+                                   value: min(range.upperBound, max(range.lowerBound, snapped)))
+            }), in: range) {
                 Text(control.displayTitle)
-            }, onEditingChanged: { editing = $0 })
+            }
             .labelsHidden()
             .frame(minWidth: 65, maxWidth: 150)
-            Text(control.displayValue(draft ?? value))
+            Text(control.displayValue(displayedValue))
                 .font(.system(size: 12)).monospacedDigit()
                 .frame(width: 55, alignment: .trailing)
         }
-        .disabled(model.isDeviceBusy(device) || !device.online || submitting)
-        .task(id: editing ? nil : draft) {
-            guard let draft, !editing, !submitting else { return }
-            do { try await Task.sleep(for: .milliseconds(250)) } catch { return }
-            guard !Task.isCancelled, draft != value else { self.draft = nil; return }
-            submitting = true
-            Task { @MainActor in
-                try? await model.set(deviceID: device.id, controlID: control.id, value: .number(draft))
-                self.draft = nil
-                submitting = false
-            }
-        }
+        .disabled(!model.canAdjustSlider(device))
     }
 }

@@ -77,7 +77,7 @@ final class LaunchDelegate: NSObject, NSApplicationDelegate, NSWindowDelegate, N
         if identifier == refreshItemID {
             let item = NSToolbarItem(itemIdentifier: identifier)
             item.label = "刷新"
-            item.toolTip = "刷新设备状态"
+            item.toolTip = "同步家庭、房间和设备状态"
             item.image = NSImage(systemSymbolName: "arrow.clockwise", accessibilityDescription: "刷新")
             item.target = self
             item.action = #selector(refreshDevices(_:))
@@ -108,7 +108,7 @@ final class LaunchDelegate: NSObject, NSApplicationDelegate, NSWindowDelegate, N
     }
 
     @objc private func refreshDevices(_ sender: Any?) {
-        Task { await Model.shared.refresh() }
+        Task { await Model.shared.sync() }
     }
 
     func windowWillClose(_ notification: Notification) {
@@ -244,7 +244,7 @@ final class LaunchDelegate: NSObject, NSApplicationDelegate, NSWindowDelegate, N
         Task {
             while !Task.isCancelled {
                 try? await Task.sleep(for: .seconds(60))
-                await Model.shared.refresh()
+                await Model.shared.refreshPeriodically()
             }
         }
     }

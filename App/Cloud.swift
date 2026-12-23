@@ -86,7 +86,7 @@ actor Cloud {
     func discover() async throws -> [Device] {
         let api = try api()
         let rooms = try await MiCloudDiscovery.rooms(api)
-        let result = try await MiCloudDiscovery.devices(api, rooms: rooms.rooms, retryUnresolved: true)
+        let result = try await MiCloudDiscovery.devices(api, rooms: rooms.error == nil ? rooms.rooms : discoveredRooms, retryUnresolved: true)
         discoveredRooms = result.rooms
         roomDiscoveryFailed = rooms.error != nil
         let kinds = ["light", "air-conditioner", "air-purifier", "outlet", "switch", "plug", "television", "tv-box", "stb"]
@@ -99,8 +99,8 @@ actor Cloud {
             guard let spec = try? await specs.spec(model: record.model, specType: record.specType) else { continue }
             let kind = spec.shortName
             let controllable = kinds.contains(kind)
-            let room = result.rooms.first { $0.dids.contains(record.did) }
-                ?? result.rooms.first { $0.dids.contains(record.miotDid) }
+            let ids = [record.did, record.miotDid]
+            let room = room(for: ids, in: result.rooms)
             let childServices = Set(result.devices.filter { $0.splitParentDid == record.did }.compactMap(\.splitSiid))
             let services = spec.services.filter { service in
                 let withinDevice = record.splitSiid.map { $0 == service.iid } ?? !childServices.contains(service.iid)
@@ -137,7 +137,7 @@ actor Cloud {
                 shutdown = nil
             }
             guard !controls.isEmpty || shutdown != nil else { continue }
-            devices.append(Device(id: record.did, name: record.name, home: room?.homeName ?? "Home", room: room?.name ?? "Other",
+            devices.append(Device(id: record.did, name: record.name, home: room?.homeName ?? "Home", room: room.map { $0.name.isEmpty ? "未分配房间" : $0.name } ?? "Other",
                                   kind: controllable ? kind : "environment-sensor", online: record.isOnline, controls: controls,
                                   roomIdentifier: room.flatMap { $0.homeId.isEmpty || $0.id.isEmpty ? nil : "\($0.homeId):\($0.id)" },
                                   shutdownAction: shutdown))
@@ -169,6 +169,26 @@ actor Cloud {
         try await api().runManualScene(scene.cloud)
     }
 
+    private func room(for ids: [String], in rooms: [MiRoom]) -> MiRoom? {
+        rooms.first { !$0.name.isEmpty && $0.dids.contains(where: ids.contains) }
+            ?? rooms.first { $0.dids.contains(where: ids.contains) }
+    }
+
+    func refreshLocations(_ devices: [Device]) async throws -> [Device] {
+        let outcome = try await MiCloudDiscovery.rooms(api())
+        // A temporary room endpoint failure must not erase known locations.
+        guard outcome.error == nil else { return devices }
+        return devices.map { device in
+            var updated = device
+            let ids = [device.id] + device.controls.map(\.did) + [device.shutdownAction?.did].compactMap { $0 }
+            guard let room = room(for: ids, in: outcome.rooms) else { return device }
+            updated.home = room.homeName
+            updated.room = room.name.isEmpty ? "未分配房间" : room.name
+            updated.roomIdentifier = room.homeId.isEmpty || room.id.isEmpty ? nil : "\(room.homeId):\(room.id)"
+            return updated
+        }
+    }
+
     func refresh(_ devices: [Device]) async throws -> [Device] {
         let api = try api()
         let keys = Array(Set(devices.flatMap { $0.controls.map { MiotPropKey(did: $0.did, siid: $0.siid, piid: $0.piid) } }))
@@ -190,7 +210,7 @@ actor Cloud {
         try await api().action(.init(did: action.did, siid: action.siid, aiid: action.aiid))
     }
 
-    func write(_ control: Control, value: JSONValue) async throws {
+    func write(_ control: Control, value: JSONValue, confirm: Bool = true) async throws {
         guard control.writable else { throw CloudError.unknown }
         if let number = value.doubleValue {
             if let options = control.options, !options.contains(where: { Double($0.value) == number }) { throw CloudError.unknown }
@@ -198,6 +218,7 @@ actor Cloud {
         }
         let api = try api()
         try await api.setProps([.init(did: control.did, siid: control.siid, piid: control.piid, value: value)])
+        guard confirm else { return }
         let key = MiotPropKey(did: control.did, siid: control.siid, piid: control.piid)
         for _ in 0..<8 {
             let actual = try await api.getProps([key])[key]
